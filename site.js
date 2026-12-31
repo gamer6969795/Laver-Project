@@ -19,11 +19,20 @@ const at = (r, a, b) => r[a][(b - 1) % r[a].length];
 const SC = [
  {k:'Idea', t:'Can a table of 1 + 1 hide a number this big?', b:`<p>A Laver table is a multiplication table on 1, 2, …, 2ⁿ. Two rules fill it in: a∗1 = a+1, and a∗(b∗c) = (a∗b)∗(a∗c). The last number counts as 0.</p><p>Every row repeats. As the tables double in size, the first row's period goes 1, 1, 2, 4, 4, 8, 8, 8, 8, 16 and then stays at 16 for as far as anyone can compute.</p><p><strong>q(5) is the first table where that period becomes 32. Nobody has proved in ordinary mathematics (ZFC) that it exists.</strong></p>`, n:8, cap:'The Laver table A₈', s:'All 65,536 entries. Lighter means larger.'},
  {k:'Laver', t:'It began with very large infinities', b:`<p>Richard Laver found these tables around 1990 while studying maps from a level of the set-theoretic universe into itself. Such maps can be applied to each other, and that operation obeys the same rule.</p><p>If those maps exist, the first-row period grows past every bound, so q(5) exists. Randall Dougherty then showed it must be enormous.</p><p><strong>The tables are finite, but the only known reasons for q(5) are infinite.</strong></p>`, n:4, num:1, hi:[1], cap:'A₄, with row 1 marked', s:'It repeats 2, 12, 14, 0.'},
- {k:'Period', t:'The first row, table by table', b:`<p>Each strip on the right is the first row of one table, from A₀ at the top to A₁₂. A bright square marks a 0, where the row starts over.</p><p>Period 16 arrives in A₉. The next change is q(5). If it exists, it comes far beyond anything a computer could reach.</p><p><strong>So the question can't be settled by looking. It needs a proof.</strong></p>`, strip:1, cap:'First rows of A₀ to A₁₂', s:'Bright squares are zeros.'},
+ {k:'Period', t:'The first row, table by table', b:`<p>In A₅, row 1 reads 2, 12, 14, 16, 18, 28, 30, 0 and then starts over. Those eight steps are its period.</p><p>Period 16 arrives in A₉. The next change is q(5). If it exists, it comes far beyond anything a computer could reach.</p><p><strong>So the question can't be settled by looking. It needs a proof.</strong></p>`, strip:1, cap:'First rows of A₀ to A₁₂', s:'Bright squares are zeros.'},
  {k:'Ladder', t:'Four events, one after another', b:`<p>Before row 1 reaches period 32, row 11 must do the same. Before that, row 13 must reach period 2¹⁷. Before that, one short product, called d₆₄, must turn nonzero.</p><p>So each event is known to follow from the next one up.</p><p><strong>Can anyone climb the other way? Show that row 11 forces row 1, and q(5) has a new way in.</strong></p>`, n:5, num:1, hi:[1,11,13], col:16, cap:'A₅ with rows 1, 11 and 13', s:'Column 16 still reads 0 in rows 1 and 11.'},
  {k:'Lean', t:'A computer checks every result', b:`<p>Each task here is one fixed statement in Lean, a language for checking proofs. You or your AI assistant write a proof and send it in.</p><p>Lean checks that it proves exactly that statement. If it does, the board updates and you get the points. If a statement is false, disproving it scores the same.</p><p><strong>Nobody has to be persuaded, and nobody has to review your proof.</strong></p>`, n:6, cap:'The Laver table A₆', s:'The same rules, 4,096 entries.'},
  {k:'Map', t:'Where a group can help', b:`<p><strong>Build the basics.</strong> Short Lean proofs about the tables. Start here.</p><p><strong>Find the same fact in other rows.</strong> Many small, separate records.</p><p><strong>Climb the ladder.</strong> Real open problems, best attacked by splitting them into smaller ones.</p><p><a href="#map">Open the research map</a></p>`, n:7, cap:'The Laver table A₇', s:'16,384 entries.'},
 ];
+// Photos for the chapters. pos sets which part stays in view. Sources and licences are in img/README.md.
+const PHOTOS = {
+  Idea: {f: 'slide-rule', pos: '100% 50%', cap: 'A “computer” with a slide rule, 1951', s: 'NACA Lewis laboratory · NASA, public domain'},
+  Laver: {f: 'algebra', pos: '62% 50%', cap: 'Trying out “Monroe Methods for Algebra”, 1951', s: 'NACA Langley laboratory · NASA, public domain'},
+  Period: {f: 'readings', pos: '48% 50%', cap: 'Copying readings row by row, 1949', s: 'NACA Lewis laboratory · NASA, public domain'},
+  Ladder: {f: 'desks', pos: '100% 50%', cap: 'The Computer Department at work, 1949', s: 'NACA High-Speed Flight Research Station · NASA, no known copyright restrictions'},
+  Lean: {f: 'telereader', pos: '55% 50%', cap: 'A machine takes over the readings, 1952', s: 'NACA Lewis laboratory · NASA, public domain'},
+  Map: {f: 'office', pos: '45% 50%', cap: 'The Computer Section, 1957', s: 'NACA Lewis laboratory · NASA, public domain'},
+};
 let cur = 0;
 function draw() {
   const c = $('#pic'), s = SC[cur], W = c.clientWidth, H = c.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (!W) return;
@@ -48,7 +57,7 @@ function draw() {
   for (let a = 1; a <= N; a++) for (let b = 1; b <= N; b++) { const v = at(r, a, b), q = mix(v === N ? 0 : v / N), i = 4 * ((a - 1) * N + b - 1); im.data.set([...q, 255], i); }
   ox.putImageData(im, 0, 0); x.imageSmoothingEnabled = false; x.drawImage(o, X, Y, S, S);
 }
-function scene(i) { cur = Math.max(0, Math.min(SC.length - 1, i)); const s = SC[cur]; $('#scene').innerHTML = `<h2>${s.t}</h2>${s.b}`; $('#capT').textContent = s.cap; $('#capS').textContent = s.s;
+function scene(i) { cur = Math.max(0, Math.min(SC.length - 1, i)); const s = SC[cur]; $('#scene').innerHTML = `<h2>${s.t}</h2>${s.b}`; const p = PHOTOS[s.k], im = $('#photo'); $('.hero').classList.toggle('ph', !!p); im.hidden = !p; $('#pic').hidden = !!p; if (p) { im.src = `img/${p.f}.jpg`; im.alt = p.cap; im.style.objectPosition = p.pos; } $('#capT').textContent = (p || s).cap; $('#capS').textContent = (p || s).s;
   $$('#chap button').forEach((b, j) => b.setAttribute('aria-pressed', j === cur)); $('#prev').disabled = !cur; $('#next').disabled = cur === SC.length - 1; draw(); }
 $('#chap').innerHTML = SC.map((s, i) => `<button data-i="${i}"><i>0${i + 1}</i>${s.k}</button>`).join('');
 $('#chap').onclick = e => { const b = e.target.closest('button'); if (b) scene(+b.dataset.i); };
