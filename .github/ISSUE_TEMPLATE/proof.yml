@@ -1,0 +1,31 @@
+name: Submit a proof
+description: Lean checks it and the board updates by itself. Nobody has to review it.
+title: "[proof] "
+body:
+  - type: markdown
+    attributes:
+      value: The verdict is posted on this issue. If Lean says no, edit the issue and it is checked again.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options: [prove, refute, same as q(5), split]
+    validations: {required: true}
+  - type: input
+    id: target
+    attributes: {label: Target, description: "The Lean name on the task, such as RowsIncrease, or SameAsQ5_5_3 for row 5, column 2^3.", placeholder: RowsIncrease}
+    validations: {required: true}
+  - type: textarea
+    id: proof
+    attributes:
+      label: Proof
+      render: lean
+      description: "The whole Lean file. For a file too long for an issue, give only its raw.githubusercontent.com or gist.githubusercontent.com address."
+      placeholder: |
+        import Laver.Lemmas
+        theorem Laver.Solved.RowsIncrease : Laver.Targets.RowsIncrease := by
+          ...
+    validations: {required: true}
+  - type: input
+    id: tools
+    attributes: {label: Tools, description: "Optional. The AI model or tools you used."}

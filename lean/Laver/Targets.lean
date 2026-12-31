@@ -1,0 +1,72 @@
+import Laver.Table
+/-!
+# The fixed statements
+
+A proof of target `T` is a theorem `Laver.Solved.T : Laver.Targets.T`.
+A disproof is a theorem `Laver.Refuted.T : ¬ Laver.Targets.T`.
+Both are accepted automatically. Nobody may change this file in a submission.
+-/
+namespace Laver.Targets
+open Laver
+
+/-! ## The events -/
+
+/-- q(5) exists: row 1 reaches period 32. -/
+def Q5 : Prop := Appears 1 16
+/-- Row 11 reaches period 32. -/
+def Row11 : Prop := Appears 11 16
+/-- Row 13 reaches period 2^17. -/
+def Row13 : Prop := Appears 13 (2 ^ 16)
+/-- The word B = ((13*14)*12)*7 in the table A_m. -/
+def B (m : Nat) : Nat := op (2 ^ m) (op (2 ^ m) (op (2 ^ m) 13 14) 12) 7
+/-- B*64 becomes nonzero, at a size where 64 is not itself the zero element. -/
+def D64 : Prop := ∃ m, 7 ≤ m ∧ ¬ Zero m (B m) 64
+
+/-! ## Basic facts about the tables -/
+
+def RowsIncrease : Prop := ∀ m a b, a < 2 ^ m → 1 ≤ b → a < op (2 ^ m) a b
+def EntriesBounded : Prop := ∀ m a b, 1 ≤ a → a ≤ 2 ^ m → 1 ≤ b → b ≤ 2 ^ m → op (2 ^ m) a b ≤ 2 ^ m
+def Recursion : Prop := ∀ m a b, a < 2 ^ m → 1 ≤ b →
+  op (2 ^ m) a (b + 1) = op (2 ^ m) (op (2 ^ m) a b) (a + 1)
+/-- Laver's theorem: a*(b*c) = (a*b)*(a*c). -/
+def SelfDistributive : Prop := ∀ m a b c, 1 ≤ a → a ≤ 2 ^ m → 1 ≤ b → b ≤ 2 ^ m → 1 ≤ c → c ≤ 2 ^ m →
+  op (2 ^ m) a (op (2 ^ m) b c) = op (2 ^ m) (op (2 ^ m) a b) (op (2 ^ m) a c)
+/-- Reducing A_(m+1) modulo 2^m gives A_m. -/
+def Projection : Prop := ∀ m a b, 1 ≤ a → a ≤ 2 ^ m → 1 ≤ b → b ≤ 2 ^ m →
+  op (2 ^ (m + 1)) a b % 2 ^ m = op (2 ^ m) a b % 2 ^ m
+/-- Once nonzero, an entry stays nonzero in every larger table. -/
+def NonzeroPersists : Prop := ∀ m a b, 1 ≤ a → a ≤ 2 ^ m → 1 ≤ b → b ≤ 2 ^ m →
+  ¬ Zero m a b → ¬ Zero (m + 1) a b
+/-- q(4) = 9: row 1 has period 8 in A_8 and period 16 in A_9. -/
+def Q4 : Prop := Zero 8 1 8 ∧ ¬ Zero 9 1 8
+
+/-! ## Same fact, another row -/
+
+/-- Entry a*2^t is zero in exactly the same tables as 1*16, from A_7 on (for a, 2^t ≤ 64).
+Row a then says the same as q(5): the two entries first turn nonzero in the same table. -/
+def SameAsQ5 (a t : Nat) : Prop := ∀ m, 7 ≤ m → (Zero m a (2 ^ t) ↔ Zero m 1 16)
+
+/-! ## The ladder: known, wanted here -/
+
+def Row11BeforeQ5 : Prop := Q5 → Row11
+def Row13BeforeRow11 : Prop := Row11 → Row13
+def D64BeforeRow13 : Prop := Row13 → D64
+/-- If row 1 reaches period 32, it goes on to reach period 64. -/
+def Q5GivesQ6 : Prop := Q5 → Appears 1 32
+def Q6GivesQ7 : Prop := Appears 1 32 → Appears 1 64
+def Q7GivesQ8 : Prop := Appears 1 64 → Appears 1 128
+
+/-! ## The ladder: open, going up -/
+
+def D64GivesRow13 : Prop := D64 → Row13
+def Row13GivesRow11 : Prop := Row13 → Row11
+def Row11GivesQ5 : Prop := Row11 → Q5
+
+/-! ## The big questions. A disproof is as good as a proof. -/
+
+def D64Happens : Prop := D64
+def Q5Exists : Prop := Q5
+/-- Laver's question: row 1 reaches every period 2^k. -/
+def EveryPeriodAppears : Prop := ∀ k, Appears 1 (2 ^ k)
+
+end Laver.Targets

@@ -1,0 +1,8 @@
+name: Share an idea or a dead end
+description: For anything Lean cannot check. It scores no points and needs no review.
+title: "[idea] "
+body:
+  - type: textarea
+    id: idea
+    attributes: {label: The idea, description: "Say what is proved, what is a guess, and what failed."}
+    validations: {required: true}

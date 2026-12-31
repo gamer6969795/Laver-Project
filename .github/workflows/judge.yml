@@ -1,0 +1,62 @@
+name: Judge
+
+# Checks every issue titled "[proof] …" with Lean and records it. No person is involved,
+# except that a checked split joins the board only after a maintainer adds the label "approved".
+# read:   copies the submission out of the issue. Runs no Lean.
+# check:  runs Lean with a read-only token.
+# finish: has write access and runs no Lean. It commits exactly the file that "read" saved.
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+permissions: {}
+jobs:
+  read:
+    if: >-
+      startsWith(github.event.issue.title, '[proof]') && github.event.issue.state == 'open' &&
+      (github.event.action != 'labeled' || github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    permissions: {contents: read}
+    outputs: {ok: "${{ steps.read.outputs.ok }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, persist-credentials: false}
+      - id: read
+        run: |
+          python3 tools/judge.py read "$GITHUB_EVENT_PATH" sub
+          echo "ok=$(python3 -c "import json;print(str(json.load(open('sub/meta.json'))['ok']).lower())")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: sub, path: sub}
+  check:
+    needs: read
+    if: needs.read.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, persist-credentials: false}
+      - uses: actions/download-artifact@v4
+        with: {name: sub, path: sub}
+      - uses: ./.github/actions/lean
+      - run: python3 tools/judge.py check sub
+      - uses: actions/upload-artifact@v4
+        with: {name: verdict, path: sub/verdict.json}
+  finish:
+    needs: [read, check]
+    if: always() && needs.read.result == 'success'
+    runs-on: ubuntu-latest
+    permissions: {contents: write, issues: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - uses: actions/download-artifact@v4
+        with: {name: sub, path: /tmp/sub}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: verdict, path: /tmp/verdict}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED: ${{ github.event.action == 'labeled' && '--approved' || '' }}
+        run: |
+          cp /tmp/verdict/verdict.json /tmp/sub/ 2>/dev/null || true
+          python3 tools/judge.py finish /tmp/sub $APPROVED

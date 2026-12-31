@@ -1,0 +1,15 @@
+name: Tidy claims
+on:
+  schedule: [{cron: "41 6 * * *"}]
+  workflow_dispatch:
+permissions: {issues: write}
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}"}
+    steps:
+      - run: |
+          old=$(date -u -d '7 days ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh issue list --state open --limit 500 --json number,title,updatedAt \
+            --jq ".[] | select(.title | startswith(\"[claim]\")) | select(.updatedAt < \"$old\") | .number" |
+          while read -r n; do gh issue close "$n" --comment "This claim had no activity for 7 days, so the task shows as free again. Reopen it any time."; done

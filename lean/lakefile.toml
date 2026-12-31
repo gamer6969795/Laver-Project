@@ -1,0 +1,6 @@
+name = "Laver"
+defaultTargets = ["Laver"]
+
+[[lean_lib]]
+name = "Laver"
+globs = ["Laver", "Laver.+"]

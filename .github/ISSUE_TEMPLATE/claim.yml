@@ -1,0 +1,7 @@
+name: Claim a task
+description: Optional. Shows others that you are working on it. Several people may claim the same task.
+title: "[claim] "
+body:
+  - type: textarea
+    id: plan
+    attributes: {label: What will you try?}
