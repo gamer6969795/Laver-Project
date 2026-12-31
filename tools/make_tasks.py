@@ -24,7 +24,6 @@ T = [
  ("U3","climb","D64GivesRow13",O,"Does the d₆₄ event force the row 13 event?","Suppose (((13*14)*12)*7)*64 is nonzero in some table. Must row 13 reach period 2¹⁷?",["L3"]),
  ("Q1","question","D64Happens",O,"Does the d₆₄ event ever happen?","The earliest event on the ladder. A disproof would also show that q(5) does not exist.",["L3"]),
  ("Q2","question","Q5Exists",O,"Does q(5) exist?","Is 1*16 nonzero in some table? If it is, every proof is known to be extremely long in ZFC and in much stronger theories, so a direct one is out of reach. Useful progress comes through splits.",[]),
- ("Q3","question","EveryPeriodAppears",O,"Does row 1 reach every period?","Laver proved this from a very strong large cardinal axiom. Whether ZFC proves it is open.",["Q2"]),
 ]
 src = (ROOT / "lean/Laver/Targets.lean").read_text()
 def statement(name):

@@ -66,7 +66,8 @@ def Row11GivesQ5 : Prop := Row11 → Q5
 
 def D64Happens : Prop := D64
 def Q5Exists : Prop := Q5
-/-- Laver's question: row 1 reaches every period 2^k. -/
+/-- Background only, not a task: row 1 reaches every period 2^k. By a preprint not yet reviewed
+(see the site), ZFC cannot prove this if ZFC is consistent, so no Lean proof should be expected. -/
 def EveryPeriodAppears : Prop := ∀ k, Appears 1 (2 ^ k)
 
 end Laver.Targets

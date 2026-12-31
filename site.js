@@ -73,7 +73,7 @@ const KNOWN = [
  ['A large cardinal is enough', 'An almost 3-huge cardinal gives q(5).', 'Lean', HZ + 'three-huge-boundary/ALMOST.md'],
  ['There is no short proof', 'If q(5) exists, any proof of it from ZFC, even with a proper class of super-2-huge cardinals, costs more than f_ε₀(2²⁰⁴⁶) in the stated proof system.', 'Lean', HZ + 'two-superhuge/README.md'],
  ['Row 5 says the same as row 1', '5∗8 is zero in exactly the tables where 1∗16 is zero.', 'Paper proof', HZ + 'busy-beaver/q5-27/proof.md'],
- ['“Every period appears” is a statement about axioms', 'Over Peano arithmetic it is equivalent to the Σ₁ soundness of strong set theories, such as ZFC with an n-huge cardinal for each fixed n.', 'Preprint, not peer reviewed', 'https://github.com/Rogerhu12/math-preprints/tree/main/laver-tables'],
+ ['“Every period appears” is a statement about axioms', 'Over Peano arithmetic it is equivalent to the Σ₁ soundness of strong set theories, such as ZFC with an n-huge cardinal for each fixed n. If that is right, ZFC cannot prove it unless ZFC is inconsistent, so it is not a task here.', 'Preprint, not peer reviewed', 'https://github.com/Rogerhu12/math-preprints/tree/main/laver-tables'],
 ];
 $('#knownList').innerHTML = KNOWN.map(k => `<div class="know"><h3>${k[0]}</h3><p>${k[1]}</p><p><a href="${k[3]}">${k[2]} ↗</a></p></div>`).join('');
 $('#prompt').textContent = `Help me contribute to the q(5) desk: ${GH}

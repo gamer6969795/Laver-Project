@@ -280,22 +280,6 @@
    "needs": [],
    "lean": "def Q5Exists : Prop := Q5",
    "status": "open"
-  },
-  {
-   "id": "Q3",
-   "route": "question",
-   "target": "EveryPeriodAppears",
-   "prop": "Laver.Targets.EveryPeriodAppears",
-   "module": "Laver.Targets",
-   "level": "Open problem",
-   "points": 500,
-   "title": "Does row 1 reach every period?",
-   "say": "Laver proved this from a very strong large cardinal axiom. Whether ZFC proves it is open.",
-   "needs": [
-    "Q2"
-   ],
-   "lean": "def EveryPeriodAppears : Prop := ∀ k, Appears 1 (2 ^ k)",
-   "status": "open"
   }
  ],
  "records": [],
