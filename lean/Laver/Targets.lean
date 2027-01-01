@@ -28,15 +28,33 @@ def RowsIncrease : Prop := ∀ m a b, a < 2 ^ m → 1 ≤ b → a < op (2 ^ m) a
 def EntriesBounded : Prop := ∀ m a b, 1 ≤ a → a ≤ 2 ^ m → 1 ≤ b → b ≤ 2 ^ m → op (2 ^ m) a b ≤ 2 ^ m
 def Recursion : Prop := ∀ m a b, a < 2 ^ m → 1 ≤ b →
   op (2 ^ m) a (b + 1) = op (2 ^ m) (op (2 ^ m) a b) (a + 1)
+
+/-! The next statements are linked. `Laver.Action` joins them up: the two steps give
+`LastColumn` and `Projection` for every m by induction. -/
+
+/-- In A_m, a*0 = 0: the last column is constant. -/
+def LastColumnAt (m : Nat) : Prop := ∀ a, 1 ≤ a → a ≤ 2 ^ m → op (2 ^ m) a (2 ^ m) = 2 ^ m
+/-- Reducing A_(m+1) modulo 2^m gives A_m. `red m a` is a brought back into 1, …, 2^m. -/
+def ProjectionAt (m : Nat) : Prop := ∀ a b, 1 ≤ a → a ≤ 2 ^ (m + 1) → 1 ≤ b → b ≤ 2 ^ (m + 1) →
+  op (2 ^ (m + 1)) a b % 2 ^ m = op (2 ^ m) (red m a) (red m b) % 2 ^ m
+def LastColumn : Prop := ∀ m, LastColumnAt m
+def Projection : Prop := ∀ m, ProjectionAt m
 /-- Laver's theorem: a*(b*c) = (a*b)*(a*c). -/
 def SelfDistributive : Prop := ∀ m a b c, 1 ≤ a → a ≤ 2 ^ m → 1 ≤ b → b ≤ 2 ^ m → 1 ≤ c → c ≤ 2 ^ m →
   op (2 ^ m) a (op (2 ^ m) b c) = op (2 ^ m) (op (2 ^ m) a b) (op (2 ^ m) a c)
-/-- Reducing A_(m+1) modulo 2^m gives A_m. -/
-def Projection : Prop := ∀ m a b, 1 ≤ a → a ≤ 2 ^ m → 1 ≤ b → b ≤ 2 ^ m →
-  op (2 ^ (m + 1)) a b % 2 ^ m = op (2 ^ m) a b % 2 ^ m
+/-- The zeros of a row sit exactly at the multiples of a power of two, the period of the row. -/
+def ZeroColumns : Prop := ∀ m a, 1 ≤ a → a ≤ 2 ^ m →
+  ∃ p, p ≤ m ∧ ∀ b, 1 ≤ b → b ≤ 2 ^ m → (Zero m a b ↔ 2 ^ p ∣ b)
 /-- Once nonzero, an entry stays nonzero in every larger table. -/
 def NonzeroPersists : Prop := ∀ m a b, 1 ≤ a → a ≤ 2 ^ m → 1 ≤ b → b ≤ 2 ^ m →
   ¬ Zero m a b → ¬ Zero (m + 1) a b
+
+def ProjectionStep : Prop := ∀ m, LastColumnAt m → ProjectionAt m
+def LastColumnStep : Prop := ∀ m, LastColumnAt m → ProjectionAt m → LastColumnAt (m + 1)
+def SelfDistributiveStep : Prop := LastColumn → SelfDistributive
+def ZeroColumnsStep : Prop := LastColumn → ZeroColumns
+def NonzeroPersistsStep : Prop := Projection → NonzeroPersists
+
 /-- q(4) = 9: row 1 has period 8 in A_8 and period 16 in A_9. -/
 def Q4 : Prop := Zero 8 1 8 ∧ ¬ Zero 9 1 8
 

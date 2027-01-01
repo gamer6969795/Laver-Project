@@ -21,13 +21,23 @@ For a task that came from a split, use the statement name shown on its task page
 
 If Lean says no, edit the issue and it is checked again. For a file too long for an issue, paste only its `raw.githubusercontent.com` or `gist.githubusercontent.com` address. Pull requests are not used for proofs.
 
-**Rules for the file.** It may import `Laver`, `Laver.Table`, `Laver.Targets`, `Laver.Lemmas`, `Laver.Proofs.X` and `Laver.Splits.X`. There is no Mathlib. Anything that adds an axiom or runs code while compiling is refused, including `sorry`, `axiom`, `native_decide`, `#eval`, macros and notations. So are string literals, even in comments.
+**Rules for the file.** It may import `Laver`, `Laver.Table`, `Laver.Targets`, `Laver.Lemmas`, `Laver.Action`, `Laver.Compute`, `Laver.Proofs.X` and `Laver.Splits.X`. There is no Mathlib. Anything that adds an axiom or runs code while compiling is refused, including `sorry`, `axiom`, `native_decide`, `#eval`, macros and notations. So are string literals, even in comments.
+
+## What is already there
+
+- [`Laver/Lemmas.lean`](lean/Laver/Lemmas.lean): the basic facts, proved. Entries are larger than their row number (`op_gt`), stay inside the table (`op_le`), and follow the rule a\*(b+1) = (a\*b)\*(a+1) (`op_succ`).
+- [`Laver/Action.lean`](lean/Laver/Action.lean): the action law, which turns questions about huge tables into questions about powers of 2. It is proved from tasks F1 to F4, so it can be used in full once those are accepted.
+- [`Laver/Compute.lean`](lean/Laver/Compute.lean): every entry of A₅ (`op_32`), and a way to check any other table by writing its rows down (`eq_op_of_rule`).
+
+`import Laver` gives you all of them.
 
 ## Check a file first
 
-Install Lean with [elan](https://github.com/leanprover/elan), then:
+**In the browser:** [open a Codespace](https://codespaces.new/gamer6969795/Laver-Project). It installs Lean for you. Put your file in `lean/`, then run the command below. Codespaces uses your own GitHub account's free hours.
 
-    python3 tools/judge.py local prove RowsIncrease MyProof.lean
+**On your computer:** install Lean with [elan](https://github.com/leanprover/elan), then:
+
+    python3 tools/judge.py local prove NonzeroPersistsStep MyProof.lean
 
 This runs the same checks as the site.
 

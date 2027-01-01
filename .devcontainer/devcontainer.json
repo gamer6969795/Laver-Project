@@ -1,0 +1,7 @@
+{
+  "name": "The q(5) desk",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "remoteEnv": {"PATH": "/home/vscode/.elan/bin:${containerEnv:PATH}"},
+  "postCreateCommand": "curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | bash -s -- -y --default-toolchain none && cd lean && $HOME/.elan/bin/lake build Laver",
+  "customizations": {"vscode": {"extensions": ["leanprover.lean4"]}}
+}

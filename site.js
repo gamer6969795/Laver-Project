@@ -78,8 +78,8 @@ const KNOWN = [
 $('#knownList').innerHTML = KNOWN.map(k => `<div class="know"><h3>${k[0]}</h3><p>${k[1]}</p><p><a href="${k[3]}">${k[2]} ↗</a></p></div>`).join('');
 $('#prompt').textContent = `Help me contribute to the q(5) desk: ${GH}
 
-1. Clone the repository and read README.md, lean/Laver/Table.lean, lean/Laver/Targets.lean and data/tasks.json.
-2. Suggest an open task that suits us. Starter tasks and SameAsQ5 records are the quickest. Tell me your choice before going on.
+1. Clone the repository and read README.md, lean/Laver/Table.lean, lean/Laver/Targets.lean, lean/Laver/Lemmas.lean, lean/Laver/Action.lean and data/tasks.json.
+2. Suggest an open task that suits us. Tasks F1 to F5 come first, and SameAsQ5 records get easy once F1 to F4 are accepted. Tell me your choice before going on.
 3. Write one Lean file with the theorem name README.md gives for that kind of result. Use only the imports it allows. Don't use sorry, axioms or native_decide.
 4. Check it with: python3 tools/judge.py local prove TARGET FILE
 5. When it prints ACCEPTED, show me the file. If I agree, open an issue titled "[proof] TARGET" using the Submit a proof form.
@@ -129,7 +129,7 @@ const PAGES = {
     ${bx(20, 130, 230, 'Same fact, other rows', '2∗16, 5∗8 and more', 'var(--card)', '#rows')}<path d="M254 159H366" stroke="var(--link)" stroke-width="2.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
     ${bx(750, 130, 230, 'Almost 3-huge cardinal', 'beyond ZFC', 'var(--card)', '#sources')}<path d="M746 159H634" stroke="var(--link)" stroke-width="2.5" marker-end="url(#ar)"/><text x="690" y="148" text-anchor="middle">known</text>
     ${bx(750, 270, 230, 'A simple finite claim', 'not found yet', 'var(--soft)', '#t-Q2')}<path d="M748 285L634 186" stroke="var(--brown)" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ar)"/>
-    ${bx(20, 550, 230, 'Basics', 'needed for L1 to L6', 'var(--card)', '#t-F4')}</svg></div>
+    ${bx(20, 550, 230, 'Basics', 'needed for L1 to L6', 'var(--card)', '#t-F1')}</svg></div>
     <h2 style="margin-top:28px">How to use it</h2><p><b>A full climb to q(5) can't be a shortcut.</b> The d₆₄ event has no short ZFC proof either, so the ladder trades one hard target for a slightly easier-looking one. The gain is a simpler statement to attack.</p><p><b>To add a new idea,</b> send it as a split of Q2: prove in Lean that your finite claim gives q(5). It then becomes a task of its own once the maintainer approves it.</p><p><b>For the other side,</b> a disproof of Q1 would show that q(5) does not exist.</p>`;
   },
   rows() {
@@ -137,7 +137,7 @@ const PAGES = {
     for (let a = 2; a <= 64; a++) { g += `<span class="r">row ${a}</span>`; for (let t = 0; t < 7; t++) { const name = `SameAsQ5_${a}_${t}`, z = tabs.every(([r, N]) => at(r, a, 1 << t) === N); if (z) c++;
       g += ok[name] ? `<a class="ok" title="Proved by ${esc(ok[name].by)}" href="${GH}/issues/${+ok[name].issue}">proved</a>` : z ? `<a href="${issueURL('same as q(5)', name)}" aria-label="Submit ${name}">open</a>` : '<span class="no">no</span>'; } }
     $('#page').innerHTML = `<div class="head"><div><h1>Same-row records</h1><p>Which other entries turn nonzero in exactly the same table as 1∗16? Each one you prove is a separate record, worth 20 points and accepted automatically.</p></div><span class="tag">${D.records.length} proved · ${c} possible</span></div>
-    <p>“No” means the entry is already nonzero in a table up to A₁₂, while 1∗16 is still 0 there. “Open” only means it hasn't been ruled out, and many of these may be false. Row 2, column 16 and row 5, column 8 are known on paper, so they are good first records.</p>
+    <p>“No” means the entry is already nonzero in a table up to A₁₂, while 1∗16 is still 0 there. “Open” only means it hasn't been ruled out, and many of these may be false. Row 2, column 16 and row 5, column 8 are known on paper, so they are good first records. Wait for tasks F1 to F4, though: once they are accepted, the action law in Laver.Action makes row 2, column 16 a proof of about 20 lines.</p>
     <pre>theorem Laver.Solved.SameAsQ5_5_3 : Laver.Targets.SameAsQ5 5 3 := by   -- row 5, column 2^3 = 8</pre><div class="grid">${g}</div>`;
   },
   log() {
@@ -145,16 +145,16 @@ const PAGES = {
     <h2 style="margin-top:28px">Recent issues</h2>${live.map(i => `<div class="row"><span class="tag ${i.state === 'open' ? 'open' : ''}">${i.state === 'open' ? 'Open' : 'Closed'}</span><a href="${GH}/issues/${+i.number}">${esc(i.title)}</a> ${user(i.user.login)}<time>${when(i.updated_at)}</time></div>`).join('') || `<p>${state === 'loading' ? 'Loading…' : state === 'live' ? 'No issues yet.' : `GitHub's issue list could not be loaded here. <a href="${GH}/issues">See it on GitHub</a>.`}</p>`}`;
   },
   join() {
-    $('#page').innerHTML = `<h1>How to join</h1><ol class="steps"><li><h3>Pick a task</h3><p>Starter tasks and <a href="#rows">same-row records</a> are the quickest. Claiming is optional, and several people may work on one task.</p></li><li><h3>Write one Lean file</h3><p>By hand or with an AI assistant. The task page shows the exact theorem to write.</p></li><li><h3>Check it yourself</h3><pre>git clone ${GH}
+    $('#page').innerHTML = `<h1>How to join</h1><ol class="steps"><li><h3>Pick a task</h3><p>“Build the basics” comes first, and F5 is the shortest. <a href="#rows">Same-row records</a> get easy once F1 to F4 are done. Claiming is optional, and several people may work on one task.</p></li><li><h3>Write one Lean file</h3><p>By hand or with an AI assistant. The task page shows the exact theorem to write.</p></li><li><h3>Check it yourself</h3><p>No install needed: <a href="https://codespaces.new/${REPO}">open a Codespace</a> in your browser, and put your file in the lean folder. It uses your own GitHub account's free hours. Or work on your own computer with <a href="https://github.com/leanprover/elan">Lean installed</a>:</p><pre>git clone ${GH}
 cd ${REPO.split('/')[1]}
-python3 tools/judge.py local prove RowsIncrease MyProof.lean</pre></li><li><h3>Send it in</h3><p>Paste it into the <a href="${GH}/issues/new?template=proof.yml">Submit a proof</a> form. The verdict appears on the issue. If Lean says no, edit the issue and it is checked again.</p></li></ol>
+python3 tools/judge.py local prove NonzeroPersistsStep MyProof.lean</pre></li><li><h3>Send it in</h3><p>Paste it into the <a href="${GH}/issues/new?template=proof.yml">Submit a proof</a> form. The verdict appears on the issue. If Lean says no, edit the issue and it is checked again.</p></li></ol>
     <h2>What is automatic</h2><div class="know"><h3>Proofs, disproofs, same-row records</h3><p>Checked, recorded and scored with no person involved.</p><p>Automatic</p></div><div class="know"><h3>Splits</h3><p>Lean checks that your smaller claims give the task. The maintainer then decides whether they are real progress by adding one label.</p><p>One click</p></div><div class="know"><h3>Ideas and dead ends</h3><p>Lean can't check these, so they score nothing and wait for nobody. <a href="${GH}/issues/new?template=idea.yml">Post one</a>.</p><p>No review</p></div>
     <h2 style="margin-top:32px">Prompt for an AI agent</h2><pre>${esc($('#prompt').textContent)}</pre><button class="btn dark" data-copy="prompt">Copy the prompt</button>`;
   },
   sources() { $('#page').innerHTML = `<h1>Sources</h1><p>This desk builds on work by others.</p>${KNOWN.map(k => `<div class="know"><h3>${k[0]}</h3><p>${k[1]}</p><p><a href="${k[3]}">${k[2]} ↗</a></p></div>`).join('')}<div class="know"><h3>Laver Table Results</h3><p>By hzyhhzy and contributors, with most results credited there to GPT Astra. The source of the ladder, the doublings and the proof-length bound.</p><p><a href="https://github.com/hzyhhzy/laver-table-results">Repository ↗</a></p></div><div class="know"><h3>Notes on Laver Tables</h3><p>By @test_alpha0. Introduced the Basic Laver Pattern used in later lower bounds.</p><p><a href="https://arxiv.org/abs/2501.06733">arXiv ↗</a></p></div>`; },
 };
 function taskPage(t) {
-  const N = t.needs.map(i => D.tasks.find(x => x.id === i)).filter(Boolean), kids = D.tasks.filter(x => x.from === t.target), prop = t.prop, imp = t.module === 'Laver.Targets' ? 'Laver.Lemmas' : t.module;
+  const N = t.needs.map(i => D.tasks.find(x => x.id === i)).filter(Boolean), kids = D.tasks.filter(x => x.from === t.target), prop = t.prop, imp = t.module === 'Laver.Targets' ? 'Laver' : t.module;
   $('#page').innerHTML = `<p><a href="#tasks">← All tasks</a></p><div class="head"><div><h1>${esc(t.title)}</h1><p class="meta"><code>${esc(t.id)} · ${esc(t.target)}</code><span class="tag ${t.level.split(' ')[0]}">${t.level}</span>${badge(t)}<span>${t.points} pts</span></p></div></div><p>${esc(t.say)}</p>
   ${done(t) ? `<p>${t.status === 'proved' ? 'Proved' : 'Disproved'} by ${user(t.verdict.by)} on ${when(t.verdict.date)}. <a href="${GH}/blob/main/${encodeURI(t.verdict.file)}">Read the proof ↗</a></p>` : ''}
   <h2>Frozen statement</h2><pre>${esc(t.lean)}</pre>${done(t) ? '' : `<h2>What to write</h2><pre>import ${esc(imp)}

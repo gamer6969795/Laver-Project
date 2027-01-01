@@ -24,4 +24,15 @@ def Zero (m a b : Nat) : Prop := op (2 ^ m) a b = 2 ^ m
 /-- a*b is nonzero in some table that has a column b. -/
 def Appears (a b : Nat) : Prop := ∃ m, b ≤ 2 ^ m ∧ ¬ Zero m a b
 
+/-- a brought back into 1, …, 2^m by removing multiples of 2^m. -/
+def red (m a : Nat) : Nat := (a - 1) % 2 ^ m + 1
+
+/-- How many times 2 divides n, counted up to m. -/
+def tz : Nat → Nat → Nat
+  | 0,     _ => 0
+  | m + 1, n => if n % 2 = 0 then tz m (n / 2) + 1 else 0
+
+/-- The action of a on exponents: a*2^t is 2^(J m a t) times an odd number, or zero when J m a t = m. -/
+def J (m a t : Nat) : Nat := tz m (op (2 ^ m) a (2 ^ t))
+
 end Laver
