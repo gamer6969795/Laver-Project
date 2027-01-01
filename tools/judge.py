@@ -94,7 +94,7 @@ def read(event, out):
     if not re.fullmatch(r"[A-Za-z]\w{0,60}", target): meta["message"] = "I could not read the target name."
     else:
         path = file_for(kind, target, issue["number"])
-        meta.update(kind=kind, target=target, path=path, tools=re.sub(r"[^\w .:/+-]", "", get("tools"))[:80].replace("No response", "").strip("_ "))
+        meta.update(kind=kind, target=target, path=path, tools=re.sub(r"[^\w .:/+-]", "", (get("tools").splitlines() or [""])[0])[:80].replace("No response", "").strip("_ "))
         meta["message"] = problem_with(board(), kind, target, path) or ""
         url = re.fullmatch(r"https://(raw\.githubusercontent\.com|gist\.githubusercontent\.com)/[\w./%-]+", proof)
         if not meta["message"] and url:
