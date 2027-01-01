@@ -12,7 +12,14 @@
    "say": "If a*2^m = 2^m for every a in A_m, then reducing the table on 2^(m+1) elements modulo 2^m gives A_m. Hint: go down through the rows from a = 2^(m+1), and along each row use op_succ. The only special case is when b passes a multiple of 2^m.",
    "needs": [],
    "lean": "def ProjectionStep : Prop := ∀ m, LastColumnAt m → ProjectionAt m",
-   "status": "open"
+   "status": "proved",
+   "verdict": {
+    "by": "gamer6969795",
+    "issue": 5,
+    "date": "2027-01-01",
+    "file": "lean/Laver/Proofs/ProjectionStep.lean",
+    "tools": "Claude Opus 5.6"
+   }
   },
   {
    "id": "F2",
