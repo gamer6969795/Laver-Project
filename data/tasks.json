@@ -26,7 +26,14 @@
    "say": "If A_m has a constant last column and A_(m+1) reduces to A_m, then A_(m+1) has a constant last column too. Hint: by the projection, a*2^m and a*2^(m+1) can each only be 2^m or 2^(m+1). Entries climb until they hit 2^(m+1), and then the row starts over.",
    "needs": [],
    "lean": "def LastColumnStep : Prop := ∀ m, LastColumnAt m → ProjectionAt m → LastColumnAt (m + 1)",
-   "status": "open"
+   "status": "proved",
+   "verdict": {
+    "by": "gamer6969795",
+    "issue": 6,
+    "date": "2027-01-01",
+    "file": "lean/Laver/Proofs/LastColumnStep.lean",
+    "tools": "Claude Opus 5.6"
+   }
   },
   {
    "id": "F3",
