@@ -406,6 +406,15 @@
    "date": "2027-01-01",
    "file": "lean/Laver/Proofs/SameAsQ5_4_4.lean",
    "tools": "Claude Opus 5.6"
+  },
+  {
+   "target": "SameAsQ5_5_3",
+   "points": 20,
+   "by": "gamer6969795",
+   "issue": 13,
+   "date": "2027-01-01",
+   "file": "lean/Laver/Proofs/SameAsQ5_5_3.lean",
+   "tools": "Claude Opus 5.6"
   }
  ],
  "splits": []
