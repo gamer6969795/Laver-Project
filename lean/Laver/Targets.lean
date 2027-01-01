@@ -69,16 +69,26 @@ def SameAsQ5 (a t : Nat) : Prop := ∀ m, 7 ≤ m → (Zero m a (2 ^ t) ↔ Zero
 def Row11BeforeQ5 : Prop := Q5 → Row11
 def Row13BeforeRow11 : Prop := Row11 → Row13
 def D64BeforeRow13 : Prop := Row13 → D64
-/-- If row 1 reaches period 32, it goes on to reach period 64. -/
-def Q5GivesQ6 : Prop := Q5 → Appears 1 32
-def Q6GivesQ7 : Prop := Appears 1 32 → Appears 1 64
-def Q7GivesQ8 : Prop := Appears 1 64 → Appears 1 128
 
 /-! ## The ladder: open, going up -/
 
 def D64GivesRow13 : Prop := D64 → Row13
 def Row13GivesRow11 : Prop := Row13 → Row11
+/-- Not a task by itself: the nine steps below give it (see `Laver.Steps`). -/
 def Row11GivesQ5 : Prop := Row11 → Q5
+
+/-! Row 11 to q(5) in nine steps. `Appears a b` says a*b is nonzero in some table.
+Each reverse implication comes out of a computer search (search/steps.cpp). -/
+
+def Step1_R11C16_R11C32 : Prop := Appears 11 16 → Appears 11 32
+def Step2_R11C32_R11C64 : Prop := Appears 11 32 → Appears 11 64
+def Step3_R11C64_R10C16 : Prop := Appears 11 64 → Appears 10 16
+def Step4_R10C16_R10C32 : Prop := Appears 10 16 → Appears 10 32
+def Step5_R10C32_R10C64 : Prop := Appears 10 32 → Appears 10 64
+def Step6_R10C64_R9C16 : Prop := Appears 10 64 → Appears 9 16
+def Step7_R9C16_R7C16 : Prop := Appears 9 16 → Appears 7 16
+def Step8_R7C16_R5C4 : Prop := Appears 7 16 → Appears 5 4
+def Step9_R5C4_R1C16 : Prop := Appears 5 4 → Appears 1 16
 
 /-! ## The big questions. A disproof is as good as a proof. -/
 

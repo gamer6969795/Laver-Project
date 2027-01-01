@@ -21,15 +21,17 @@ For a task that came from a split, use the statement name shown on its task page
 
 If Lean says no, edit the issue and it is checked again. For a file too long for an issue, paste only its `raw.githubusercontent.com` or `gist.githubusercontent.com` address. Pull requests are not used for proofs.
 
-**Rules for the file.** It may import `Laver`, `Laver.Table`, `Laver.Targets`, `Laver.Lemmas`, `Laver.Action`, `Laver.Compute`, `Laver.Proofs.X` and `Laver.Splits.X`. There is no Mathlib. Anything that adds an axiom or runs code while compiling is refused, including `sorry`, `axiom`, `native_decide`, `#eval`, macros and notations. So are string literals, even in comments.
+**Rules for the file.** It may import `Laver`, `Laver.Table`, `Laver.Targets`, `Laver.Lemmas`, `Laver.Action`, `Laver.Compute`, `Laver.Steps`, `Laver.Proofs.X` and `Laver.Splits.X`. There is no Mathlib. Anything that adds an axiom or runs code while compiling is refused, including `sorry`, `axiom`, `native_decide`, `#eval`, macros and notations. So are string literals, even in comments.
 
 ## What is already there
 
 - [`Laver/Lemmas.lean`](lean/Laver/Lemmas.lean): the basic facts, proved. Entries are larger than their row number (`op_gt`), stay inside the table (`op_le`), and follow the rule a\*(b+1) = (a\*b)\*(a+1) (`op_succ`).
 - [`Laver/Action.lean`](lean/Laver/Action.lean): the action law, which turns questions about huge tables into questions about powers of 2. It is proved from tasks F1 to F4, so it can be used in full once those are accepted.
 - [`Laver/Compute.lean`](lean/Laver/Compute.lean): every entry of A₅ (`op_32`), and a way to check any other table by writing its rows down (`eq_op_of_rule`).
+- [`Laver/Steps.lean`](lean/Laver/Steps.lean): the nine steps U1a to U1i together show that the row 11 event forces q(5).
+- [`search/steps.cpp`](search/steps.cpp): the computer search that found those steps. It is a search, not a proof.
 
-`import Laver` gives you all of them.
+`import Laver` gives you all the Lean files.
 
 ## Check a file first
 

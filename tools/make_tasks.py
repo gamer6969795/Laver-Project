@@ -3,8 +3,8 @@
 Run it after adding a statement to lean/Laver/Targets.lean and a line here."""
 import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PTS = {"Starter": 10, "Standard": 30, "Hard": 100, "Open problem": 500}
-S, M, H, O = PTS
+PTS = {"Starter": 10, "Standard": 30, "Hard": 100, "Open step": 200, "Open problem": 500}
+S, M, H, E, O = PTS
 T = [
  ("F1","basics","ProjectionStep",M,"Each table sits inside the next: one step","If a*2^m = 2^m for every a in A_m, then reducing the table on 2^(m+1) elements modulo 2^m gives A_m. Hint: go down through the rows from a = 2^(m+1), and along each row use op_succ. The only special case is when b passes a multiple of 2^m.",[]),
  ("F2","basics","LastColumnStep",M,"The last column is constant: one step","If A_m has a constant last column and A_(m+1) reduces to A_m, then A_(m+1) has a constant last column too. Hint: by the projection, a*2^m and a*2^(m+1) can each only be 2^m or 2^(m+1). Entries climb until they hit 2^(m+1), and then the row starts over.",[]),
@@ -15,10 +15,15 @@ T = [
  ("L1","ladder","Row11BeforeQ5",H,"q(5) forces the row 11 event","If row 1 reaches period 32, so does row 11. Already checked in Lean elsewhere; wanted here from this definition. Start from the action law in Laver.Action.",["F1","F2","F3","F4"]),
  ("L2","ladder","Row13BeforeRow11",H,"The row 11 event forces the row 13 event","If row 11 reaches period 32 then row 13 reaches period 2¹⁷. Known elsewhere, as for L1.",["F1","F2","F3","F4"]),
  ("L3","ladder","D64BeforeRow13",H,"The row 13 event forces the d₆₄ event","If row 13 reaches period 2¹⁷ then (((13*14)*12)*7)*64 is nonzero in some table. Known elsewhere, as for L1.",["F1","F2","F3","F4"]),
- ("L4","ladder","Q5GivesQ6",H,"Period 32 forces period 64","If q(5) exists then so does q(6). Known elsewhere: q(6) = 2q(5) − 1.",["F1","F2","F3","F4"]),
- ("L5","ladder","Q6GivesQ7",H,"Period 64 forces period 128","If q(6) exists then so does q(7).",["L4"]),
- ("L6","ladder","Q7GivesQ8",H,"Period 128 forces period 256","If q(7) exists then so does q(8).",["L5"]),
- ("U1","climb","Row11GivesQ5",O,"Does the row 11 event force q(5)?","Suppose 11*16 is nonzero in some table. Must 1*16 be nonzero in some larger one?",["L1"]),
+ ("U1a","climb","Step1_R11C16_R11C32",E,"Step 1: does 11∗16 force 11∗32?","Suppose 11*16 is nonzero in some table. Must 11*32 be nonzero in some table? Both are in the same row. For row 1, steps of this kind are already proved elsewhere, so that proof is a good model. One of nine steps that together replace U1. If this one is false, so is U1.",[]),
+ ("U1b","climb","Step2_R11C32_R11C64",E,"Step 2: does 11∗32 force 11∗64?","Suppose 11*32 is nonzero in some table. Must 11*64 be nonzero in some table? Both are in the same row. For row 1, steps of this kind are already proved elsewhere, so that proof is a good model. One of nine steps that together replace U1. If this one is false, so is U1.",[]),
+ ("U1c","climb","Step3_R11C64_R10C16",E,"Step 3: does 11∗64 force 10∗16?","Suppose 11*64 is nonzero in some table. Must 10*16 be nonzero in some table? One of nine steps that together replace U1. If this one is false, so is U1.",[]),
+ ("U1d","climb","Step4_R10C16_R10C32",E,"Step 4: does 10∗16 force 10∗32?","Suppose 10*16 is nonzero in some table. Must 10*32 be nonzero in some table? Both are in the same row. For row 1, steps of this kind are already proved elsewhere, so that proof is a good model. One of nine steps that together replace U1. If this one is false, so is U1.",[]),
+ ("U1e","climb","Step5_R10C32_R10C64",E,"Step 5: does 10∗32 force 10∗64?","Suppose 10*32 is nonzero in some table. Must 10*64 be nonzero in some table? Both are in the same row. For row 1, steps of this kind are already proved elsewhere, so that proof is a good model. One of nine steps that together replace U1. If this one is false, so is U1.",[]),
+ ("U1f","climb","Step6_R10C64_R9C16",E,"Step 6: does 10∗64 force 9∗16?","Suppose 10*64 is nonzero in some table. Must 9*16 be nonzero in some table? One of nine steps that together replace U1. If this one is false, so is U1.",[]),
+ ("U1g","climb","Step7_R9C16_R7C16",E,"Step 7: does 9∗16 force 7∗16?","Suppose 9*16 is nonzero in some table. Must 7*16 be nonzero in some table? One of nine steps that together replace U1. If this one is false, so is U1.",[]),
+ ("U1h","climb","Step8_R7C16_R5C4",E,"Step 8: does 7∗16 force 5∗4?","Suppose 7*16 is nonzero in some table. Must 5*4 be nonzero in some table? One of nine steps that together replace U1. If this one is false, so is U1.",[]),
+ ("U1i","climb","Step9_R5C4_R1C16",E,"Step 9: does 5∗4 force q(5)?","Suppose 5*4 is nonzero in some table. Must 1*16 be nonzero in some table? This is the last step: 1*16 is q(5). One of nine steps that together replace U1. If this one is false, so is U1.",[]),
  ("U2","climb","Row13GivesRow11",O,"Does the row 13 event force the row 11 event?","Suppose row 13 reaches period 2¹⁷. Must row 11 reach period 32?",["L2"]),
  ("U3","climb","D64GivesRow13",O,"Does the d₆₄ event force the row 13 event?","Suppose (((13*14)*12)*7)*64 is nonzero in some table. Must row 13 reach period 2¹⁷?",["L3"]),
  ("Q1","question","D64Happens",O,"Does the d₆₄ event ever happen?","The earliest event on the ladder. A disproof would also show that q(5) does not exist.",["L3"]),
