@@ -75,7 +75,14 @@
    "say": "Given the last column, the zeros of a row sit exactly at the multiples of some 2^p. Hint: a row starts over after each zero, so the first zero q divides 2^m.",
    "needs": [],
    "lean": "def ZeroColumnsStep : Prop := LastColumn → ZeroColumns",
-   "status": "open"
+   "status": "proved",
+   "verdict": {
+    "by": "gamer6969795",
+    "issue": 7,
+    "date": "2027-01-01",
+    "file": "lean/Laver/Proofs/ZeroColumnsStep.lean",
+    "tools": "Claude Opus 5.6"
+   }
   },
   {
    "id": "F5",
