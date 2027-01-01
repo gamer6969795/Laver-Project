@@ -117,7 +117,14 @@
    "say": "Row 1 has period 8 in A₈ and period 16 in A₉. Plain evaluation is too slow. Hint: write the rows down and use eq_op_of_rule from Laver.Compute, as that file does for A₅.",
    "needs": [],
    "lean": "def Q4 : Prop := Zero 8 1 8 ∧ ¬ Zero 9 1 8",
-   "status": "open"
+   "status": "proved",
+   "verdict": {
+    "by": "gamer6969795",
+    "issue": 8,
+    "date": "2027-01-01",
+    "file": "lean/Laver/Proofs/Q4.lean",
+    "tools": "Claude Opus 5.6"
+   }
   },
   {
    "id": "L1",
