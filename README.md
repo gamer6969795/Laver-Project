@@ -21,7 +21,7 @@ For a task that came from a split, use the statement name shown on its task page
 
 If Lean says no, edit the issue and it is checked again. For a file too long for an issue, paste only its `raw.githubusercontent.com` or `gist.githubusercontent.com` address. Pull requests are not used for proofs.
 
-**Rules for the file.** It may import `Laver`, `Laver.Table`, `Laver.Targets`, `Laver.Lemmas`, `Laver.Action`, `Laver.Compute`, `Laver.Steps`, `Laver.Proofs.X` and `Laver.Splits.X`. There is no Mathlib. Anything that adds an axiom or runs code while compiling is refused, including `sorry`, `axiom`, `native_decide`, `#eval`, macros and notations. So are string literals, even in comments.
+**Rules for the file.** It may import `Laver`, `Laver.Table`, `Laver.Targets`, `Laver.Lemmas`, `Laver.Action`, `Laver.Compute`, `Laver.Steps`, `Laver.Row13`, `Laver.Proofs.X` and `Laver.Splits.X`. There is no Mathlib. Anything that adds an axiom or runs code while compiling is refused, including `sorry`, `axiom`, `native_decide`, `#eval`, macros and notations. So are string literals, even in comments.
 
 ## What is already there
 
@@ -29,9 +29,10 @@ If Lean says no, edit the issue and it is checked again. For a file too long for
 - [`Laver/Action.lean`](lean/Laver/Action.lean): the action law, which turns questions about huge tables into questions about powers of 2. It is proved from tasks F1 to F4, which are all accepted. [`Laver/Proofs/Row11BeforeQ5.lean`](lean/Laver/Proofs/Row11BeforeQ5.lean) shows how to put them together.
 - [`Laver/Compute.lean`](lean/Laver/Compute.lean): every entry of A₅ (`op_32`), and a way to check any other table by writing its rows down (`eq_op_of_rule`).
 - [`Laver/Steps.lean`](lean/Laver/Steps.lean): the nine steps U1a to U1i together show that the row 11 event forces q(5).
+- [`Laver/Row13.lean`](lean/Laver/Row13.lean): L2 and L3, proved from the one entry of A₁₇ in task L0. Import it separately with `import Laver.Row13`.
 - [`search/steps.cpp`](search/steps.cpp): the computer search that found those steps. It is a search, not a proof.
 
-`import Laver` gives you all the Lean files.
+`import Laver` gives you all of these except `Laver.Row13`.
 
 ## Check a file first
 

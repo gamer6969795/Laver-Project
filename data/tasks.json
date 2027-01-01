@@ -253,7 +253,7 @@
    "level": "Hard",
    "points": 100,
    "title": "One entry of A₁₇",
-   "say": "13*4 = 65536 in the table with 131,072 rows. Another project proves it by checking the whole table, which is too long to submit here. Wanted: a short proof. L2 and L3 look within reach once it is known.",
+   "say": "13*4 = 65536 in the table with 131,072 rows. Another project proves it by checking the whole table, which is too long to submit here. Wanted: a short proof. It is the only thing missing from L2 and L3: Laver.Row13 proves both from it.",
    "needs": [],
    "lean": "def ThirteenFour : Prop := op (2 ^ 17) 13 4 = 2 ^ 16",
    "status": "open"
@@ -293,7 +293,7 @@
    "level": "Hard",
    "points": 100,
    "title": "The row 11 event forces the row 13 event",
-   "say": "If row 11 reaches period 32 then row 13 reaches period 2¹⁷. Known elsewhere, as for L1.",
+   "say": "If row 11 reaches period 32 then row 13 reaches period 2¹⁷. Laver.Row13 already proves this from task L0, so a proof of L0 finishes it.",
    "needs": [
     "L0"
    ],
@@ -309,7 +309,7 @@
    "level": "Hard",
    "points": 100,
    "title": "The row 13 event forces the d₆₄ event",
-   "say": "If row 13 reaches period 2¹⁷ then (((13*14)*12)*7)*64 is nonzero in some table. Known elsewhere, as for L1.",
+   "say": "If row 13 reaches period 2¹⁷ then (((13*14)*12)*7)*64 is nonzero in some table. Laver.Row13 already proves this from task L0, so a proof of L0 finishes it.",
    "needs": [
     "L0"
    ],
