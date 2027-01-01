@@ -97,8 +97,21 @@ def D64BeforeRow13 : Prop := Row13 → D64
 
 /-! ## The ladder: open, going up -/
 
+/-- Not tasks by themselves: `Laver.Climb` gets them from the smaller steps below and `ThirteenFour`. -/
 def D64GivesRow13 : Prop := D64 → Row13
 def Row13GivesRow11 : Prop := Row13 → Row11
+
+/-- Row C = 12*11 is nonzero at column 2^t in some table.
+Column 4 is the row 13 event and column 16 is the row 11 event. -/
+def RowC (t : Nat) : Prop := ∃ m, 5 ≤ m ∧ t < m ∧ ¬ Zero m (op (2 ^ m) 12 11) (2 ^ t)
+def RowC4GivesRowC8 : Prop := RowC 2 → RowC 3
+def RowC8GivesRowC16 : Prop := RowC 3 → RowC 4
+
+/-- Row B = ((13*14)*12)*7 is nonzero at column 2^t in some table. Column 64 is the d₆₄ event. -/
+def RowB (t : Nat) : Prop := ∃ m, 5 ≤ m ∧ t < m ∧ ¬ Zero m (B m) (2 ^ t)
+def RowB64GivesRowB128 : Prop := RowB 6 → RowB 7
+/-- The same question for every later column 2^t, as long as 11*4 is still zero in A_(t+1). -/
+def RowBKeepsGoing : Prop := ∀ t, 7 ≤ t → Zero (t + 1) 11 4 → RowB t → RowB (t + 1)
 /-- Not a task by itself: the nine steps below give it (see `Laver.Steps`). -/
 def Row11GivesQ5 : Prop := Row11 → Q5
 

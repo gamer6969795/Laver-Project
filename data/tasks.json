@@ -443,35 +443,67 @@
    "status": "open"
   },
   {
-   "id": "U2",
+   "id": "U2a",
    "route": "climb",
-   "target": "Row13GivesRow11",
-   "prop": "Laver.Targets.Row13GivesRow11",
+   "target": "RowC4GivesRowC8",
+   "prop": "Laver.Targets.RowC4GivesRowC8",
    "module": "Laver.Targets",
-   "level": "Open problem",
-   "points": 500,
-   "title": "Does the row 13 event force the row 11 event?",
-   "say": "Suppose row 13 reaches period 2¹⁷. Must row 11 reach period 32?",
+   "level": "Open step",
+   "points": 200,
+   "title": "Row 13 to row 11, step 1",
+   "say": "Let C = 12*11. If C*4 is nonzero in some table, must C*8 be nonzero in some table? C*4 is the row 13 event. One of two steps that together replace U2.",
    "needs": [
-    "L2"
+    "L0"
    ],
-   "lean": "def Row13GivesRow11 : Prop := Row13 → Row11",
+   "lean": "def RowC4GivesRowC8 : Prop := RowC 2 → RowC 3",
    "status": "open"
   },
   {
-   "id": "U3",
+   "id": "U2b",
    "route": "climb",
-   "target": "D64GivesRow13",
-   "prop": "Laver.Targets.D64GivesRow13",
+   "target": "RowC8GivesRowC16",
+   "prop": "Laver.Targets.RowC8GivesRowC16",
+   "module": "Laver.Targets",
+   "level": "Open step",
+   "points": 200,
+   "title": "Row 13 to row 11, step 2",
+   "say": "Let C = 12*11. If C*8 is nonzero in some table, must C*16 be nonzero in some table? C*16 is the row 11 event. One of two steps that together replace U2.",
+   "needs": [
+    "L0"
+   ],
+   "lean": "def RowC8GivesRowC16 : Prop := RowC 3 → RowC 4",
+   "status": "open"
+  },
+  {
+   "id": "U3a",
+   "route": "climb",
+   "target": "RowB64GivesRowB128",
+   "prop": "Laver.Targets.RowB64GivesRowB128",
+   "module": "Laver.Targets",
+   "level": "Open step",
+   "points": 200,
+   "title": "d₆₄ to row 13, first step",
+   "say": "Let B = ((13*14)*12)*7. If B*64 is nonzero in some table, must B*128 be nonzero in some table? B*64 is the d₆₄ event.",
+   "needs": [
+    "L0"
+   ],
+   "lean": "def RowB64GivesRowB128 : Prop := RowB 6 → RowB 7",
+   "status": "open"
+  },
+  {
+   "id": "U3b",
+   "route": "climb",
+   "target": "RowBKeepsGoing",
+   "prop": "Laver.Targets.RowBKeepsGoing",
    "module": "Laver.Targets",
    "level": "Open problem",
    "points": 500,
-   "title": "Does the d₆₄ event force the row 13 event?",
-   "say": "Suppose (((13*14)*12)*7)*64 is nonzero in some table. Must row 13 reach period 2¹⁷?",
+   "title": "d₆₄ to row 13, every later step",
+   "say": "Let B = ((13*14)*12)*7. If B*2^t is nonzero in some table, must B*2^(t+1) be nonzero in some table, for every t from 7 on for which 11*4 is still zero? This is one claim about very many columns, so look for a reason that works for all t. With U3a it replaces U3.",
    "needs": [
-    "L3"
+    "U3a"
    ],
-   "lean": "def D64GivesRow13 : Prop := D64 → Row13",
+   "lean": "def RowBKeepsGoing : Prop := ∀ t, 7 ≤ t → Zero (t + 1) 11 4 → RowB t → RowB (t + 1)",
    "status": "open"
   },
   {

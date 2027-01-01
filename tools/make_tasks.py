@@ -32,8 +32,10 @@ T = [
  ("U1g","climb","Step7_R9C16_R7C16",E,"Step 7: does 9∗16 force 7∗16?","Suppose 9*16 is nonzero in some table. Must 7*16 be nonzero in some table? One of nine steps that together replace U1. If this one is false, so is U1.",[]),
  ("U1h","climb","Step8_R7C16_R5C4",E,"Step 8: does 7∗16 force 5∗4?","Suppose 7*16 is nonzero in some table. Must 5*4 be nonzero in some table? One of nine steps that together replace U1. If this one is false, so is U1.",[]),
  ("U1i","climb","Step9_R5C4_R1C16",E,"Step 9: does 5∗4 force q(5)?","Suppose 5*4 is nonzero in some table. Must 1*16 be nonzero in some table? This is the last step: 1*16 is q(5). One of nine steps that together replace U1. If this one is false, so is U1.",[]),
- ("U2","climb","Row13GivesRow11",O,"Does the row 13 event force the row 11 event?","Suppose row 13 reaches period 2¹⁷. Must row 11 reach period 32?",["L2"]),
- ("U3","climb","D64GivesRow13",O,"Does the d₆₄ event force the row 13 event?","Suppose (((13*14)*12)*7)*64 is nonzero in some table. Must row 13 reach period 2¹⁷?",["L3"]),
+ ("U2a","climb","RowC4GivesRowC8",E,"Row 13 to row 11, step 1","Let C = 12*11. If C*4 is nonzero in some table, must C*8 be nonzero in some table? C*4 is the row 13 event. One of two steps that together replace U2.",["L0"]),
+ ("U2b","climb","RowC8GivesRowC16",E,"Row 13 to row 11, step 2","Let C = 12*11. If C*8 is nonzero in some table, must C*16 be nonzero in some table? C*16 is the row 11 event. One of two steps that together replace U2.",["L0"]),
+ ("U3a","climb","RowB64GivesRowB128",E,"d₆₄ to row 13, first step","Let B = ((13*14)*12)*7. If B*64 is nonzero in some table, must B*128 be nonzero in some table? B*64 is the d₆₄ event.",["L0"]),
+ ("U3b","climb","RowBKeepsGoing",O,"d₆₄ to row 13, every later step","Let B = ((13*14)*12)*7. If B*2^t is nonzero in some table, must B*2^(t+1) be nonzero in some table, for every t from 7 on for which 11*4 is still zero? This is one claim about very many columns, so look for a reason that works for all t. With U3a it replaces U3.",["U3a"]),
  ("Q1","question","D64Happens",O,"Does the d₆₄ event ever happen?","The earliest event on the ladder. A disproof would also show that q(5) does not exist.",["L3"]),
  ("Q2","question","Q5Exists",O,"Does q(5) exist?","Is 1*16 nonzero in some table? If it is, every proof is known to be extremely long in ZFC and in much stronger theories, so a direct one is out of reach. Useful progress comes through splits.",[]),
 ]

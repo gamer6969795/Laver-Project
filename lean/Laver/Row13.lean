@@ -220,8 +220,10 @@ theorem one_two {n : Nat} (hn : 9 ≤ n) (z : ∀ a, a = 5 ∨ a = 6 ∨ a = 7 �
   rw [s 1 1 (by omega) (by omega), one 1 (by omega), s 2 1 (by omega) (by omega), one 2 (by omega),
     s 3 2 (by omega) (by omega), s 3 1 (by omega) (by omega), one 3 (by omega), a44, a84]
 
-/-- If 11*16 is nonzero in A_m, then row 13 is nonzero at column 2^(J 13 2), and earlier. -/
-theorem row11 {m : Nat} (hm : 9 ≤ m) (h : J m 11 4 < m) : J m 13 (J m 13 2) < J m 11 4 := by
+/-- Row C = 12*11 agrees with row 13∘13 as far as the row 11 event, and C*16 is that event. -/
+theorem rowC {m : Nat} (hm : 9 ≤ m) : ∃ C', 1 ≤ C' ∧ C' ≤ 2 ^ m ∧
+    op (2 ^ m) 12 11 % 2 ^ J m 11 4 = C' % 2 ^ J m 11 4 ∧
+    J m (op (2 ^ m) 12 11) 4 = J m 11 4 ∧ J m C' 2 = J m 13 (J m 13 2) := by
   have h9 : 2 ^ 9 ≤ 2 ^ m := Nat.pow_le_pow_right (by omega) hm
   have le {a b : Nat} := @op_le (2 ^ m) _ a b rfl
   obtain ⟨n9, e7, e12, _, ek, _⟩ := base hm
@@ -231,8 +233,9 @@ theorem row11 {m : Nat} (hm : 9 ≤ m) (h : J m 11 4 < m) : J m 13 (J m 13 2) < 
   have J12 : J m 1 2 = 4 := k (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
   have J11 : J m 1 1 = 2 := k (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
   have nk : n ≤ J m 11 4 := hn ▸ mono (by omega) (by omega) (by omega) (by omega)
-  have hnm : n ≤ m := by omega
-  generalize hκ : J m 11 4 = κ at h ek nk
+  have hnm : n ≤ m := by rw [← hn]; exact tz_le _ _
+  have h : J m 11 4 ≤ m := tz_le _ _
+  generalize hκ : J m 11 4 = κ at h ek nk ⊢
   -- the zeros of A_n
   have j9 : J m 9 2 = n := by
     have e10 : J m 10 2 = J m 9 2 := next hm (by decide) (by decide) (by omega)
@@ -296,9 +299,6 @@ theorem row11 {m : Nat} (hm : 9 ≤ m) (h : J m 11 4 < m) : J m 13 (J m 13 2) < 
   have c2 : op (2 ^ m) 12 11 ≤ 2 ^ m := le (by omega) (by omega) (by omega)
   have l1 := action_law hP hZ D (m := m) (a := 12) (b := 11) (t := 2) (by omega) (by omega) (by omega) (by omega) (by omega)
   rw [hn, ek, k (a := 12) (s := 2) (k := 4) (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)] at l1
-  have st := strict (s := 2) c1 c2 (show 2 < 4 by omega) (by omega) (by omega)
-  rw [l1] at st
-  have tr := J_congr (by omega) c1 c2 (op_pos (N := 2 ^ m) (a := 12) x1) (le (by omega) x1 (by omega)) cong (by omega) st
   -- 12*(1∘1) = 13∘13
   have e := op_comp (m := m) _ 12 1 1 rfl (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
   rw [hx, op_one _ _ (by omega)] at e
@@ -308,13 +308,25 @@ theorem row11 {m : Nat} (hm : 9 ≤ m) (h : J m 11 4 < m) : J m 13 (J m 13 2) < 
     show tz m (op (2 ^ m) (cmp m 13 13) (2 ^ 2)) = _
     rw [w _ (by omega) (by omega), tz_op hP hZ (by omega) (by omega) (op_pos (by omega)) (le (by omega) (by omega) (by omega))]
     rfl
+  exact ⟨_, op_pos x1, le (by omega) x1 (by omega), cong, l1, q⟩
+
+/-- If 11*16 is nonzero in A_m, then row 13 is nonzero at column 2^(J 13 2), and earlier. -/
+theorem row11 {m : Nat} (hm : 9 ≤ m) (h : J m 11 4 < m) : J m 13 (J m 13 2) < J m 11 4 := by
+  have h9 : 2 ^ 9 ≤ 2 ^ m := Nat.pow_le_pow_right (by omega) hm
+  obtain ⟨C', p1, p2, cong, l1, q⟩ := rowC hm
+  have c1 : 1 ≤ op (2 ^ m) 12 11 := op_pos (by omega)
+  have c2 : op (2 ^ m) 12 11 ≤ 2 ^ m := op_le _ _ _ rfl (by omega) (by omega) (by omega)
+  have st := strict (s := 2) c1 c2 (show 2 < 4 by omega) (by omega) (by omega)
+  rw [l1] at st
+  have tr := J_congr (by omega) c1 c2 p1 p2 cong (by omega) st
   omega
 
-/-- If row 13 is nonzero at column 2^(J 13 2), then d₆₄ is nonzero. -/
-theorem d64 {m : Nat} (hm : 9 ≤ m) (h : J m 13 (J m 13 2) < m) : J m (Targets.B m) 6 < m := by
+/-- Row B meets the row 13 event at column 2^(J 11 2), and is zero at least as long as 11*4. -/
+theorem rowB {m : Nat} (hm : 9 ≤ m) : J m (Targets.B m) (J m 11 2) = J m 13 (J m 13 2) ∧
+    J m 11 2 ≤ J m (Targets.B m) 0 ∧ 1 ≤ Targets.B m ∧ Targets.B m ≤ 2 ^ m := by
   have h9 : 2 ^ 9 ≤ 2 ^ m := Nat.pow_le_pow_right (by omega) hm
   obtain ⟨n9, e7, e12, e13, _, e14⟩ := base hm
-  generalize hn : J m 11 2 = n at n9 e7 e12 e13
+  generalize hn : J m 11 2 = n at n9 e7 e12 e13 ⊢
   have hnm : n ≤ m := by rw [← hn]; exact tz_le _ _
   have k : ∀ {a s k : Nat}, 1 ≤ a → a ≤ 512 → s ≤ 9 → k < 9 → lk rows9 512 a (2 ^ s) % 2 ^ k = 0 →
       lk rows9 512 a (2 ^ s) % 2 ^ (k + 1) ≠ 0 → J m a s = k := fun a b c d e f => known hm a b c d e f
@@ -336,19 +348,40 @@ theorem d64 {m : Nat} (hm : 9 ≤ m) (h : J m 13 (J m 13 2) < m) : J m (Targets.
       k (by decide +kernel) (by decide +kernel) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
     have l5 : lk rows9 512 13 14 ≤ 512 := by decide +kernel
     exact (J_congr hm (by decide +kernel) (by omega) bX.1 bX.2 p.symm (by omega) (by omega)).trans j
-  generalize hX : op (2 ^ m) 13 14 = X at bX x4 xn x2
+  have x0 : J m (op (2 ^ m) 13 14) 0 = 0 := by
+    have p := project hP (s := 9) (m := m) (a := 13) (b := 14) hm (by omega) (by omega) (by omega) (by omega)
+    rw [red_self (by decide) (by decide), red_self (by decide) (by decide), show (2:Nat) ^ 9 = 512 from rfl,
+      op_of_allOK ok9 _ _ (by decide) (by decide) (by decide) (by decide)] at p
+    have j : J m (lk rows9 512 13 14) 0 = 0 :=
+      k (by decide +kernel) (by decide +kernel) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+    have l5 : lk rows9 512 13 14 ≤ 512 := by decide +kernel
+    exact (J_congr hm (by decide +kernel) (by omega) bX.1 bX.2 p.symm (by omega) (by omega)).trans j
+  generalize hX : op (2 ^ m) 13 14 = X at bX x4 xn x2 x0
   have bQ := bd (a := X) (b := 12) bX.2 (by omega) (by omega)
   have q2 := law (a := X) (b := 12) (t := 2) bX.1 bX.2 (by omega) (by omega) (by omega)
   rw [x2, k (a := 12) (s := 2) (k := 4) (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel), x4] at q2
   have qn := law (a := X) (b := 12) (t := 4) bX.1 bX.2 (by omega) (by omega) (by omega)
   rw [x4, e12, xn] at qn
-  generalize hQ : op (2 ^ m) X 12 = Q at bQ q2 qn
+  have q0 := law (a := X) (b := 12) (t := 0) bX.1 bX.2 (by omega) (by omega) (by omega)
+  rw [x0, k (a := 12) (s := 0) (k := 0) (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel), x0] at q0
+  generalize hQ : op (2 ^ m) X 12 = Q at bQ q2 qn q0
   have bn := law (a := Q) (b := 7) (t := 2) bQ.1 bQ.2 (by omega) (by omega) (by omega)
   rw [q2, e7, qn] at bn
   have bB := bd (a := Q) (b := 7) bQ.2 (by omega) (by omega)
-  have := mono (s := 6) (t := n) bB.1 bB.2 (by omega) hnm
-  show J m (op (2 ^ m) (op (2 ^ m) (op (2 ^ m) 13 14) 12) 7) 6 < m
-  rw [hX, hQ]; omega
+  have b0 := law (a := Q) (b := 7) (t := 0) bQ.1 bQ.2 (by omega) (by omega) (by omega)
+  rw [q0, k (a := 7) (s := 0) (k := 3) (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel)] at b0
+  have q3 := mono (m := m) (s := 2) (t := 3) bQ.1 bQ.2 (by omega) (by omega)
+  show J m (op (2 ^ m) (op (2 ^ m) (op (2 ^ m) 13 14) 12) 7) n = _ ∧
+    n ≤ J m (op (2 ^ m) (op (2 ^ m) (op (2 ^ m) 13 14) 12) 7) 0 ∧ 1 ≤ op (2 ^ m) (op (2 ^ m) (op (2 ^ m) 13 14) 12) 7 ∧
+    op (2 ^ m) (op (2 ^ m) (op (2 ^ m) 13 14) 12) 7 ≤ 2 ^ m
+  rw [hX, hQ]
+  exact ⟨bn, by omega, bB⟩
+
+/-- If row 13 is nonzero at column 2^(J 13 2), then d₆₄ is nonzero. -/
+theorem d64 {m : Nat} (hm : 9 ≤ m) (h : J m 13 (J m 13 2) < m) : J m (Targets.B m) 6 < m := by
+  obtain ⟨e, _, b1, b2⟩ := rowB hm
+  have := mono (s := 6) (t := J m 11 2) b1 b2 (by have := (base hm).1; omega) (tz_le _ _)
+  omega
 
 /-- J 13 2 = 16, from the entry of A_17. -/
 theorem thirteen (h : Targets.ThirteenFour) {m : Nat} (hm : 17 ≤ m) : J m 13 2 = 16 := by
