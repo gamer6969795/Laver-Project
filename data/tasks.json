@@ -372,6 +372,16 @@
    "status": "open"
   }
  ],
- "records": [],
+ "records": [
+  {
+   "target": "SameAsQ5_3_4",
+   "points": 20,
+   "by": "gamer6969795",
+   "issue": 11,
+   "date": "2027-01-01",
+   "file": "lean/Laver/Proofs/SameAsQ5_3_4.lean",
+   "tools": "Claude Opus 5.6"
+  }
+ ],
  "splits": []
 }
