@@ -13,7 +13,7 @@ body:
     validations: {required: true}
   - type: input
     id: target
-    attributes: {label: Target, description: "The Lean name on the task, such as NonzeroPersistsStep, or SameAsQ5_5_3 for row 5, column 2^3.", placeholder: NonzeroPersistsStep}
+    attributes: {label: Target, description: "The Lean name on the task, such as LastRowButOne, or SameAsQ5_5_3 for row 5, column 2^3.", placeholder: LastRowButOne}
     validations: {required: true}
   - type: textarea
     id: proof
@@ -23,7 +23,7 @@ body:
       description: "The whole Lean file. For a file too long for an issue, give only its raw.githubusercontent.com or gist.githubusercontent.com address."
       placeholder: |
         import Laver.Lemmas
-        theorem Laver.Solved.NonzeroPersistsStep : Laver.Targets.NonzeroPersistsStep := by
+        theorem Laver.Solved.LastRowButOne : Laver.Targets.LastRowButOne := by
           ...
     validations: {required: true}
   - type: input

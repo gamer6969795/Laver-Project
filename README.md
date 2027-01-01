@@ -26,7 +26,7 @@ If Lean says no, edit the issue and it is checked again. For a file too long for
 ## What is already there
 
 - [`Laver/Lemmas.lean`](lean/Laver/Lemmas.lean): the basic facts, proved. Entries are larger than their row number (`op_gt`), stay inside the table (`op_le`), and follow the rule a\*(b+1) = (a\*b)\*(a+1) (`op_succ`).
-- [`Laver/Action.lean`](lean/Laver/Action.lean): the action law, which turns questions about huge tables into questions about powers of 2. It is proved from tasks F1 to F4, so it can be used in full once those are accepted.
+- [`Laver/Action.lean`](lean/Laver/Action.lean): the action law, which turns questions about huge tables into questions about powers of 2. It is proved from tasks F1 to F4, which are all accepted. [`Laver/Proofs/Row11BeforeQ5.lean`](lean/Laver/Proofs/Row11BeforeQ5.lean) shows how to put them together.
 - [`Laver/Compute.lean`](lean/Laver/Compute.lean): every entry of A₅ (`op_32`), and a way to check any other table by writing its rows down (`eq_op_of_rule`).
 - [`Laver/Steps.lean`](lean/Laver/Steps.lean): the nine steps U1a to U1i together show that the row 11 event forces q(5).
 - [`search/steps.cpp`](search/steps.cpp): the computer search that found those steps. It is a search, not a proof.
@@ -39,7 +39,7 @@ If Lean says no, edit the issue and it is checked again. For a file too long for
 
 **On your computer:** install Lean with [elan](https://github.com/leanprover/elan), then:
 
-    python3 tools/judge.py local prove NonzeroPersistsStep MyProof.lean
+    python3 tools/judge.py local prove LastRowButOne MyProof.lean
 
 This runs the same checks as the site.
 

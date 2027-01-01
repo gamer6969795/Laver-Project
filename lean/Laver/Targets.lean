@@ -58,6 +58,31 @@ def NonzeroPersistsStep : Prop := Projection → NonzeroPersists
 /-- q(4) = 9: row 1 has period 8 in A_8 and period 16 in A_9. -/
 def Q4 : Prop := Zero 8 1 8 ∧ ¬ Zero 9 1 8
 
+/-! More facts about the tables. -/
+
+/-- Row 2^m - 1 is zero everywhere. -/
+def LastRowButOne : Prop := ∀ m b, 1 ≤ m → 1 ≤ b → b ≤ 2 ^ m → op (2 ^ m) (2 ^ m - 1) b = 2 ^ m
+/-- Every entry of row 1 is even, from A_1 on. -/
+def RowOneEven : Prop := ∀ m b, 1 ≤ m → 1 ≤ b → b ≤ 2 ^ m → op (2 ^ m) 1 b % 2 = 0
+/-- In A_(m+1), the middle row just adds: 2^m * b = 2^m + b. -/
+def MiddleRow : Prop := ∀ m b, 1 ≤ b → b ≤ 2 ^ m → op (2 ^ (m + 1)) (2 ^ m) b = 2 ^ m + b
+/-- The bottom half of A_(m+1) is A_m with 2^m added. -/
+def BottomHalf : Prop := ∀ m a b, 1 ≤ a → a < 2 ^ m → 1 ≤ b → b ≤ 2 ^ m →
+  op (2 ^ (m + 1)) (2 ^ m + a) b = 2 ^ m + op (2 ^ m) a b
+/-- Composition: (a∘b)*c = a*(b*c), where a∘b = a*(b+1) - 1. -/
+def CompositionLaw : Prop := ∀ m a b c, 1 ≤ a → a < 2 ^ m → 1 ≤ b → b < 2 ^ m → 1 ≤ c → c ≤ 2 ^ m →
+  op (2 ^ m) (op (2 ^ m) a (b + 1) - 1) c = op (2 ^ m) a (op (2 ^ m) b c)
+/-- From one table to the next, the period of a row stays the same or doubles. -/
+def PeriodStaysOrDoubles : Prop := ∀ m a p, 1 ≤ a → a ≤ 2 ^ m →
+  (∀ b, 1 ≤ b → b ≤ 2 ^ m → (Zero m a b ↔ 2 ^ p ∣ b)) → p ≤ m →
+  (∀ b, 1 ≤ b → b ≤ 2 ^ (m + 1) → (Zero (m + 1) a b ↔ 2 ^ p ∣ b)) ∨
+  (∀ b, 1 ≤ b → b ≤ 2 ^ (m + 1) → (Zero (m + 1) a b ↔ 2 ^ (p + 1) ∣ b))
+/-- q(5) as four lookups: start at 1 and look up row 1 four times. q(5) exists exactly when, in some
+table, the result is not the zero element, so that result*1 is not 1. -/
+def FourLookups : Prop := Q5 ↔ ∃ m, op (2 ^ m) (op (2 ^ m) 1 (op (2 ^ m) 1 (op (2 ^ m) 1 (op (2 ^ m) 1 1)))) 1 ≠ 1
+/-- One entry of A_17. -/
+def ThirteenFour : Prop := op (2 ^ 17) 13 4 = 2 ^ 16
+
 /-! ## Same fact, another row -/
 
 /-- Entry a*2^t is zero in exactly the same tables as 1*16, from A_7 on (for a, 2^t ≤ 64).

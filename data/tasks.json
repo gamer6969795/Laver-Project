@@ -127,6 +127,138 @@
    }
   },
   {
+   "id": "F7",
+   "route": "basics",
+   "target": "LastRowButOne",
+   "prop": "Laver.Targets.LastRowButOne",
+   "module": "Laver.Targets",
+   "level": "Starter",
+   "points": 10,
+   "title": "The second-to-last row is all zeros",
+   "say": "Row 2^m - 1 of A_m is zero in every column. A short first task: use op_succ and op_zero_row.",
+   "needs": [],
+   "lean": "def LastRowButOne : Prop := ∀ m b, 1 ≤ m → 1 ≤ b → b ≤ 2 ^ m → op (2 ^ m) (2 ^ m - 1) b = 2 ^ m",
+   "status": "open"
+  },
+  {
+   "id": "F8",
+   "route": "basics",
+   "target": "RowOneEven",
+   "prop": "Laver.Targets.RowOneEven",
+   "module": "Laver.Targets",
+   "level": "Starter",
+   "points": 10,
+   "title": "Row 1 is always even",
+   "say": "Every entry of row 1 is an even number. Hint: use the projection down to A₁ (project in Laver.Action).",
+   "needs": [
+    "F1",
+    "F2"
+   ],
+   "lean": "def RowOneEven : Prop := ∀ m b, 1 ≤ m → 1 ≤ b → b ≤ 2 ^ m → op (2 ^ m) 1 b % 2 = 0",
+   "status": "open"
+  },
+  {
+   "id": "F9",
+   "route": "basics",
+   "target": "MiddleRow",
+   "prop": "Laver.Targets.MiddleRow",
+   "module": "Laver.Targets",
+   "level": "Starter",
+   "points": 10,
+   "title": "The middle row just adds",
+   "say": "In the table on 2^(m+1) elements, 2^m * b = 2^m + b for b up to 2^m. Hint: what happens when you reduce modulo 2^m?",
+   "needs": [
+    "F1",
+    "F2"
+   ],
+   "lean": "def MiddleRow : Prop := ∀ m b, 1 ≤ b → b ≤ 2 ^ m → op (2 ^ (m + 1)) (2 ^ m) b = 2 ^ m + b",
+   "status": "open"
+  },
+  {
+   "id": "F10",
+   "route": "basics",
+   "target": "BottomHalf",
+   "prop": "Laver.Targets.BottomHalf",
+   "module": "Laver.Targets",
+   "level": "Standard",
+   "points": 30,
+   "title": "The bottom half is the smaller table again",
+   "say": "Row 2^m + a of A_(m+1) is row a of A_m with 2^m added to every entry.",
+   "needs": [
+    "F1",
+    "F2",
+    "F9"
+   ],
+   "lean": "def BottomHalf : Prop := ∀ m a b, 1 ≤ a → a < 2 ^ m → 1 ≤ b → b ≤ 2 ^ m →\n  op (2 ^ (m + 1)) (2 ^ m + a) b = 2 ^ m + op (2 ^ m) a b",
+   "status": "open"
+  },
+  {
+   "id": "F11",
+   "route": "basics",
+   "target": "CompositionLaw",
+   "prop": "Laver.Targets.CompositionLaw",
+   "module": "Laver.Targets",
+   "level": "Standard",
+   "points": 30,
+   "title": "Two rows can be combined into one",
+   "say": "Doing row b and then row a is the same as doing one row, a*(b+1) - 1. Hint: go up in c and use the self-distributive law.",
+   "needs": [
+    "F3"
+   ],
+   "lean": "def CompositionLaw : Prop := ∀ m a b c, 1 ≤ a → a < 2 ^ m → 1 ≤ b → b < 2 ^ m → 1 ≤ c → c ≤ 2 ^ m →\n  op (2 ^ m) (op (2 ^ m) a (b + 1) - 1) c = op (2 ^ m) a (op (2 ^ m) b c)",
+   "status": "open"
+  },
+  {
+   "id": "F12",
+   "route": "basics",
+   "target": "PeriodStaysOrDoubles",
+   "prop": "Laver.Targets.PeriodStaysOrDoubles",
+   "module": "Laver.Targets",
+   "level": "Standard",
+   "points": 30,
+   "title": "A period stays the same or doubles",
+   "say": "Going from A_m to A_(m+1), the period of a row never does anything else.",
+   "needs": [
+    "F1",
+    "F2",
+    "F4"
+   ],
+   "lean": "def PeriodStaysOrDoubles : Prop := ∀ m a p, 1 ≤ a → a ≤ 2 ^ m →\n  (∀ b, 1 ≤ b → b ≤ 2 ^ m → (Zero m a b ↔ 2 ^ p ∣ b)) → p ≤ m →\n  (∀ b, 1 ≤ b → b ≤ 2 ^ (m + 1) → (Zero (m + 1) a b ↔ 2 ^ p ∣ b)) ∨\n  (∀ b, 1 ≤ b → b ≤ 2 ^ (m + 1) → (Zero (m + 1) a b ↔ 2 ^ (p + 1) ∣ b))",
+   "status": "open"
+  },
+  {
+   "id": "F13",
+   "route": "basics",
+   "target": "FourLookups",
+   "prop": "Laver.Targets.FourLookups",
+   "module": "Laver.Targets",
+   "level": "Standard",
+   "points": 30,
+   "title": "q(5) in four lookups",
+   "say": "Start at 1 and look up row 1 four times. q(5) exists exactly when some table does not land on the zero element. Hint: follow the exponents 0, 1, 2, 4 with tz_op.",
+   "needs": [
+    "F1",
+    "F2",
+    "F4"
+   ],
+   "lean": "def FourLookups : Prop := Q5 ↔ ∃ m, op (2 ^ m) (op (2 ^ m) 1 (op (2 ^ m) 1 (op (2 ^ m) 1 (op (2 ^ m) 1 1)))) 1 ≠ 1",
+   "status": "open"
+  },
+  {
+   "id": "L0",
+   "route": "ladder",
+   "target": "ThirteenFour",
+   "prop": "Laver.Targets.ThirteenFour",
+   "module": "Laver.Targets",
+   "level": "Hard",
+   "points": 100,
+   "title": "One entry of A₁₇",
+   "say": "13*4 = 65536 in the table with 131,072 rows. Another project proves it by checking the whole table, which is too long to submit here. Wanted: a short proof. L2 and L3 look within reach once it is known.",
+   "needs": [],
+   "lean": "def ThirteenFour : Prop := op (2 ^ 17) 13 4 = 2 ^ 16",
+   "status": "open"
+  },
+  {
    "id": "L1",
    "route": "ladder",
    "target": "Row11BeforeQ5",
@@ -163,10 +295,7 @@
    "title": "The row 11 event forces the row 13 event",
    "say": "If row 11 reaches period 32 then row 13 reaches period 2¹⁷. Known elsewhere, as for L1.",
    "needs": [
-    "F1",
-    "F2",
-    "F3",
-    "F4"
+    "L0"
    ],
    "lean": "def Row13BeforeRow11 : Prop := Row11 → Row13",
    "status": "open"
@@ -182,10 +311,7 @@
    "title": "The row 13 event forces the d₆₄ event",
    "say": "If row 13 reaches period 2¹⁷ then (((13*14)*12)*7)*64 is nonzero in some table. Known elsewhere, as for L1.",
    "needs": [
-    "F1",
-    "F2",
-    "F3",
-    "F4"
+    "L0"
    ],
    "lean": "def D64BeforeRow13 : Prop := Row13 → D64",
    "status": "open"

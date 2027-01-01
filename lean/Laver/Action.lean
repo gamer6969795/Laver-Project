@@ -7,7 +7,7 @@ Only the power of 2 in b matters for the power of 2 in a*b. So each a acts on ex
 This turns a question about a table with 2^m rows into one about exponents up to m.
 
 The law is proved here from `Projection`, `ZeroColumns` and `SelfDistributive`. Those follow from four
-tasks on the board (F1 to F4). Once the four are accepted, use them like this:
+tasks on the board (F1 to F4), all now proved in Laver.Proofs. Import those four files and use them like this:
 
   have hL := lastColumn_of Solved.ProjectionStep Solved.LastColumnStep
   have hP := projection_of Solved.ProjectionStep Solved.LastColumnStep
