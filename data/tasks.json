@@ -190,7 +190,14 @@
     "F9"
    ],
    "lean": "def BottomHalf : Prop := ∀ m a b, 1 ≤ a → a < 2 ^ m → 1 ≤ b → b ≤ 2 ^ m →\n  op (2 ^ (m + 1)) (2 ^ m + a) b = 2 ^ m + op (2 ^ m) a b",
-   "status": "open"
+   "status": "proved",
+   "verdict": {
+    "by": "gamer6969795",
+    "issue": 14,
+    "date": "2027-01-02",
+    "file": "lean/Laver/Proofs/BottomHalf.lean",
+    "tools": "Claude Opus 5.6"
+   }
   },
   {
    "id": "F11",
