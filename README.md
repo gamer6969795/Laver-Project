@@ -30,6 +30,7 @@ If Lean says no, edit the issue and it is checked again. For a file too long for
 - [`Laver/Compute.lean`](lean/Laver/Compute.lean): every entry of A₅ (`op_32`), and a way to check any other table by writing its rows down (`eq_op_of_rule`).
 - [`Laver/Steps.lean`](lean/Laver/Steps.lean): the nine steps U1a to U1i together show that the row 11 event forces q(5).
 - [`Laver/Row13.lean`](lean/Laver/Row13.lean): L2 and L3, proved from the one entry of A₁₇ in task L0. Import it separately with `import Laver.Row13`.
+- [`Laver/Proofs/FourteenEight.lean`](lean/Laver/Proofs/FourteenEight.lean): every entry of A₁₇, ready to look up (`Whole17.op_131072`). It follows from A₉ and 255 short rows.
 - [`Laver/Climb.lean`](lean/Laver/Climb.lean): U2 from U2a and U2b, and U3 from U3a and U3b, both given the same entry of A₁₇.
 - [`Laver/A17.lean`](lean/Laver/A17.lean): L0 from the smaller entry 14\*8 = 61440 in task L0a.
 - [`search/steps.cpp`](search/steps.cpp): the computer search that found those steps. It is a search, not a proof.

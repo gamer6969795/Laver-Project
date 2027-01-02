@@ -281,7 +281,7 @@
    "level": "Hard",
    "points": 100,
    "title": "A smaller entry of A₁₇",
-   "say": "14*8 = 61440 in the table with 131,072 rows. This is all that is missing from L0, L2 and L3: Laver.A17 proves L0 from it, and Laver.Row13 proves L2 and L3 from L0. It is already known modulo 65536 once you know A₁₆, so the question is only whether 65536 gets added. It is enough to follow row 14 for 8 columns: 15, 240, 255, 3840, 3855, 4080, 4095, 61440. Clue 1: you may assume 11*4 = 0 in the table you are working in, because the exponent of 13*4 is strictly smaller than that of 11*4 (Laver.Row13.strict and base). With that, a program using only the table rules deduced 13*4 = 0 in A₁₀ to A₁₆, and a contradiction from 13*4 = 0 in A₁₇. Its version used about 456,000 facts, so it needs shortening. Clue 2: in A₁₆ and base 16, row 14 reads f, f0, ff, f00, f0f, ff0, fff, f000, and so on: each binary digit 1 of the column becomes an f. Explaining that pattern may give the short proof.",
+   "say": "14*8 = 61440 in the table with 131,072 rows. The accepted proof shows that all of A₁₇ follows from A₉ and rows 1 to 255: (256q + r)*b = 256q*(r*b), and the rows 256q copy A₉. Those 255 rows hold only 5,696 numbers. To look up any other entry of A₁₇, import Laver.Proofs.FourteenEight and use Laver.Whole17.op_131072.",
    "needs": [],
    "lean": "def FourteenEight : Prop := op (2 ^ 17) 14 8 = 61440",
    "status": "proved",
@@ -302,7 +302,7 @@
    "level": "Hard",
    "points": 100,
    "title": "One entry of A₁₇",
-   "say": "13*4 = 65536 in the table with 131,072 rows. Another project proves it by checking the whole table, which is too long to submit here. Laver.A17 proves it from the smaller entry in L0a, and Laver.Row13 proves L2 and L3 from it.",
+   "say": "13*4 = 65536 in the table with 131,072 rows. Laver.A17 proves it from the smaller entry in L0a.",
    "needs": [
     "L0a"
    ],
@@ -351,7 +351,7 @@
    "level": "Hard",
    "points": 100,
    "title": "The row 11 event forces the row 13 event",
-   "say": "If row 11 reaches period 32 then row 13 reaches period 2¹⁷. Laver.Row13 already proves this from task L0, so a proof of L0 finishes it.",
+   "say": "If row 11 reaches period 32 then row 13 reaches period 2¹⁷. Laver.Row13 proves it from L0.",
    "needs": [
     "L0"
    ],
@@ -374,7 +374,7 @@
    "level": "Hard",
    "points": 100,
    "title": "The row 13 event forces the d₆₄ event",
-   "say": "If row 13 reaches period 2¹⁷ then (((13*14)*12)*7)*64 is nonzero in some table. Laver.Row13 already proves this from task L0, so a proof of L0 finishes it.",
+   "say": "If row 13 reaches period 2¹⁷ then (((13*14)*12)*7)*64 is nonzero in some table. Laver.Row13 proves it from L0.",
    "needs": [
     "L0"
    ],
