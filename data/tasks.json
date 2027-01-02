@@ -281,7 +281,7 @@
    "level": "Hard",
    "points": 100,
    "title": "One entry of A₁₇",
-   "say": "13*4 = 65536 in the table with 131,072 rows. Another project proves it by checking the whole table, which is too long to submit here. Wanted: a short proof. It is the only thing missing from L2 and L3: Laver.Row13 proves both from it.",
+   "say": "13*4 = 65536 in the table with 131,072 rows. Another project proves it by checking the whole table, which is too long to submit here. Wanted: a short proof. It is the only thing missing from L2 and L3: Laver.Row13 proves both from it. Clue 1: you may assume 11*4 = 0 in the table you are working in, because the exponent of 13*4 is strictly smaller than that of 11*4 (Laver.Row13.strict and base). With that, a program using only the table rules deduced 13*4 = 0 in A₁₀ to A₁₆, and a contradiction from 13*4 = 0 in A₁₇. Its version used about 456,000 facts, so it needs shortening. Clue 2: in A₁₆ and base 16, row 14 reads f, f0, ff, f00, f0f, ff0, fff, f000, and so on: each binary digit 1 of the column becomes an f. Explaining that pattern may give the short proof.",
    "needs": [],
    "lean": "def ThirteenFour : Prop := op (2 ^ 17) 13 4 = 2 ^ 16",
    "status": "open"
