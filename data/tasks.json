@@ -379,7 +379,14 @@
     "L0"
    ],
    "lean": "def D64BeforeRow13 : Prop := Row13 → D64",
-   "status": "open"
+   "status": "proved",
+   "verdict": {
+    "by": "gamer6969795",
+    "issue": 21,
+    "date": "2027-01-02",
+    "file": "lean/Laver/Proofs/D64BeforeRow13.lean",
+    "tools": "Claude Opus 5.6"
+   }
   },
   {
    "id": "U1a",
