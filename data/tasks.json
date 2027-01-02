@@ -263,7 +263,14 @@
     "F4"
    ],
    "lean": "def FourLookups : Prop := Q5 ↔ ∃ m, op (2 ^ m) (op (2 ^ m) 1 (op (2 ^ m) 1 (op (2 ^ m) 1 (op (2 ^ m) 1 1)))) 1 ≠ 1",
-   "status": "open"
+   "status": "proved",
+   "verdict": {
+    "by": "gamer6969795",
+    "issue": 17,
+    "date": "2027-01-02",
+    "file": "lean/Laver/Proofs/FourLookups.lean",
+    "tools": "Claude Opus 5.6"
+   }
   },
   {
    "id": "L0",
