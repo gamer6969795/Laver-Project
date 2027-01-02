@@ -82,6 +82,8 @@ table, the result is not the zero element, so that result*1 is not 1. -/
 def FourLookups : Prop := Q5 ↔ ∃ m, op (2 ^ m) (op (2 ^ m) 1 (op (2 ^ m) 1 (op (2 ^ m) 1 (op (2 ^ m) 1 1)))) 1 ≠ 1
 /-- One entry of A_17. -/
 def ThirteenFour : Prop := op (2 ^ 17) 13 4 = 2 ^ 16
+/-- Another entry of A_17. `Laver.A17` gets `ThirteenFour` from it. -/
+def FourteenEight : Prop := op (2 ^ 17) 14 8 = 61440
 
 /-! ## Same fact, another row -/
 

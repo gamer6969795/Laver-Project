@@ -21,7 +21,7 @@ For a task that came from a split, use the statement name shown on its task page
 
 If Lean says no, edit the issue and it is checked again. For a file too long for an issue, paste only its `raw.githubusercontent.com` or `gist.githubusercontent.com` address. Pull requests are not used for proofs.
 
-**Rules for the file.** It may import `Laver`, `Laver.Table`, `Laver.Targets`, `Laver.Lemmas`, `Laver.Action`, `Laver.Compute`, `Laver.Steps`, `Laver.Row13`, `Laver.Climb`, `Laver.Proofs.X` and `Laver.Splits.X`. There is no Mathlib. Anything that adds an axiom or runs code while compiling is refused, including `sorry`, `axiom`, `native_decide`, `#eval`, macros and notations. So are string literals, even in comments.
+**Rules for the file.** It may import `Laver`, `Laver.Table`, `Laver.Targets`, `Laver.Lemmas`, `Laver.Action`, `Laver.Compute`, `Laver.Steps`, `Laver.Row13`, `Laver.Climb`, `Laver.A17`, `Laver.Proofs.X` and `Laver.Splits.X`. There is no Mathlib. Anything that adds an axiom or runs code while compiling is refused, including `sorry`, `axiom`, `native_decide`, `#eval`, macros and notations. So are string literals, even in comments.
 
 ## What is already there
 
@@ -31,9 +31,10 @@ If Lean says no, edit the issue and it is checked again. For a file too long for
 - [`Laver/Steps.lean`](lean/Laver/Steps.lean): the nine steps U1a to U1i together show that the row 11 event forces q(5).
 - [`Laver/Row13.lean`](lean/Laver/Row13.lean): L2 and L3, proved from the one entry of A₁₇ in task L0. Import it separately with `import Laver.Row13`.
 - [`Laver/Climb.lean`](lean/Laver/Climb.lean): U2 from U2a and U2b, and U3 from U3a and U3b, both given the same entry of A₁₇.
+- [`Laver/A17.lean`](lean/Laver/A17.lean): L0 from the smaller entry 14\*8 = 61440 in task L0a.
 - [`search/steps.cpp`](search/steps.cpp): the computer search that found those steps. It is a search, not a proof.
 
-`import Laver` gives you all of these except `Laver.Row13` and `Laver.Climb`, which you import by name.
+`import Laver` gives you all of these except `Laver.Row13`, `Laver.Climb` and `Laver.A17`, which you import by name.
 
 ## Check a file first
 

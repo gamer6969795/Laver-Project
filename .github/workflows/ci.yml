@@ -10,6 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/lean
-      - run: cd lean && lake build Laver Laver.Row13 Laver.Climb
+      - run: cd lean && lake build Laver Laver.Row13 Laver.Climb Laver.A17
       - run: python3 tools/laver.py check
       - run: python3 tools/make_tasks.py && git diff --exit-code data/tasks.json

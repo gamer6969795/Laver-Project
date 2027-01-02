@@ -50,8 +50,8 @@ def screen(src):
     if '"' in src or "«" in src or "'\\" in src: why.append('string literals, escaped characters and «» names are not allowed, even in comments')
     code = strip(src)
     for m in re.findall(r"\bimport\b[ \t]*([^\n]*)", code):
-        if not re.fullmatch(r"Laver(\.(Table|Targets|Lemmas|Action|Compute|Steps|Row13|Climb|(Proofs|Splits)\.\w+))?\s*", m):
-            why.append(f"import {m.strip()}: only Laver, Laver.Table, Laver.Targets, Laver.Lemmas, Laver.Action, Laver.Compute, Laver.Steps, Laver.Row13, Laver.Climb, Laver.Proofs.X and Laver.Splits.X may be imported")
+        if not re.fullmatch(r"Laver(\.(Table|Targets|Lemmas|Action|Compute|Steps|Row13|Climb|A17|(Proofs|Splits)\.\w+))?\s*", m):
+            why.append(f"import {m.strip()}: only Laver, Laver.Table, Laver.Targets, Laver.Lemmas, Laver.Action, Laver.Compute, Laver.Steps, Laver.Row13, Laver.Climb, Laver.A17, Laver.Proofs.X and Laver.Splits.X may be imported")
     code = SET_OPTION_OK.sub(" ", code)
     for w in BANNED:
         if (w == "#" and "#" in code) or (w != "#" and re.search(r"(?<![\w.])" + re.escape(w) + r"(?![\w])", code)):
